@@ -1,6 +1,6 @@
-# Contributing to termux-vision
+# Contributing to amv-vision
 
-Thank you for your interest in contributing to `termux-vision` (AMEVA-Vision)!
+Thank you for your interest in contributing to `amv-vision` (AMEVA-Vision)!
 
 ## Core Architectural Principles
 
@@ -13,8 +13,8 @@ Thank you for your interest in contributing to `termux-vision` (AMEVA-Vision)!
 
 1. Fork and clone the repository:
    ```bash
-   git clone https://github.com/uno-km/termux-vision.git
-   cd termux-vision
+   git clone https://github.com/uno-km/amv-vision.git
+   cd amv-vision
    ```
 
 2. Install development dependencies:

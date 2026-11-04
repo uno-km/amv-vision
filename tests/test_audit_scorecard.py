@@ -5,7 +5,7 @@ import os
 import tempfile
 import numpy as np
 import pytest
-import termux_vision as tv
+import amv_vision as tv
 
 class AuditScorecard:
     total_score = 0.0
@@ -156,8 +156,8 @@ def test_cat4_depthwise_separable_conv():
     assert elapsed < 80.0
     record_score("Neural Bridge & Models", 8.0, "test_cat4_depthwise_separable_conv", elapsed)
 
-def test_cat4_termux_train_bridge_and_yolo():
-    """Verify termux-train Autograd Tensor Bridge and YOLO Decoder (9.0 pts)."""
+def test_cat4_amv_train_bridge_and_yolo():
+    """Verify amv-train Autograd Tensor Bridge and YOLO Decoder (9.0 pts)."""
     # Warm-up bridge import to isolate pure compute latency
     dummy_arr = np.zeros((1, 1), dtype=np.float32)
     _ = tv.bridge.to_termux_tensor(dummy_arr)
@@ -176,12 +176,12 @@ def test_cat4_termux_train_bridge_and_yolo():
     assert np.allclose(raw_preds, back_arr)
     elapsed = (time.perf_counter() - t0) * 1000.0
     assert elapsed < 300.0
-    record_score("Neural Bridge & Models", 9.0, "test_cat4_termux_train_bridge_and_yolo", elapsed)
+    record_score("Neural Bridge & Models", 9.0, "test_cat4_amv_train_bridge_and_yolo", elapsed)
 
 def test_zzz_print_final_audit_scorecard():
     """Print the final audit scorecard (0-Point Baseline)."""
     print("\n" + "=" * 80)
-    print("AUDIT SCORECARD: termux-vision Production Release v0.1.0")
+    print("AUDIT SCORECARD: amv-vision Production Release v0.1.0")
     print("=" * 80)
     for cat, score in AuditScorecard.category_scores.items():
         print(f"[{cat:<30}] : {score:5.1f} / 25.0 pts (Verified)")

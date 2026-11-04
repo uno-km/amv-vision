@@ -9,13 +9,13 @@ assignees: ""
 **Describe the bug**
 A clear and concise description of what the bug is.
 
-**Environment Information (Output of `termux-vision doctor`)**
+**Environment Information (Output of `amv-vision doctor`)**
 ```text
-(Paste output of `termux-vision doctor --probe-vulkan` or `npx termux-vision doctor`)
+(Paste output of `amv-vision doctor --probe-vulkan` or `npx amv-vision doctor`)
 ```
 
 **Steps to Reproduce**
-1. Command / Code executed: `termux-vision vlm ...`
+1. Command / Code executed: `amv-vision vlm ...`
 2. Arguments or Model used:
 3. Error traceback:
 

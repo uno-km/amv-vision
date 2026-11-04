@@ -3,11 +3,11 @@ message: "If you use this software in your research or edge applications, please
 authors:
   - name: "uno-km (AMEVA Foundation)"
     email: "dev@amevafoundation.org"
-title: "termux-vision: Native On-Device Computer Vision & Multimodal VLM Inference Framework for Android Termux"
+title: "amv-vision: Native On-Device Computer Vision & Multimodal VLM Inference Framework for Android Termux"
 version: 1.0.0
 date-released: 2026-08-27
-url: "https://github.com/uno-km/termux-vision"
-repository-code: "https://github.com/uno-km/termux-vision"
+url: "https://github.com/uno-km/amv-vision"
+repository-code: "https://github.com/uno-km/amv-vision"
 license: Apache-2.0
 keywords:
   - termux

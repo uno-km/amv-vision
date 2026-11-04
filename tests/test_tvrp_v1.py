@@ -2,9 +2,9 @@
 # SPDX-License-Identifier: Apache-2.0 OR Commercial-License
 import pytest
 import struct
-from termux_vision.vlm.protocol import TVRPRequest, TVRPResponse, ProtocolError, MAX_CONTROL_MESSAGE_BYTES
-from termux_vision.vlm.memory import MemoryEstimate, check_memory_admission
-from termux_vision import errors
+from amv_vision.vlm.protocol import TVRPRequest, TVRPResponse, ProtocolError, MAX_CONTROL_MESSAGE_BYTES
+from amv_vision.vlm.memory import MemoryEstimate, check_memory_admission
+from amv_vision import errors
 
 def test_tvrp_request_roundtrip():
     req = TVRPRequest(

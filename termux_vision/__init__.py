@@ -1,75 +1,55 @@
-# Copyright (c) 2026 Uno Kim / AMEVA Foundation. All rights reserved.
-# SPDX-License-Identifier: Apache-2.0 OR Commercial-License
+# SPDX-License-Identifier: Apache-2.0
+"""Deprecated alias of :mod:`amv_vision`.
+
+WHAT: ``import termux_vision`` (and ``import termux_vision.<sub>``) keeps working and returns the
+      very same module objects as ``amv_vision``.
+WHY:  the package was renamed from termux-vision to amv-vision in 2.0.0; user code
+      written against the old import name should not break on upgrade.
+HOW:  a meta-path finder maps every ``termux_vision.*`` name to ``amv_vision.*`` and this
+      package replaces itself in ``sys.modules`` with ``amv_vision``.
+
+This alias will be removed in a future major release. Import ``amv_vision`` instead.
 """
-termux-vision: Lightweight On-Device Computer Vision & VLM Framework for Android Termux.
-Open-Source under Apache License 2.0.
-"""
+import importlib
+import importlib.abc
+import importlib.util
+import sys
+import warnings
 
-__version__ = "1.8.0"
-__author__ = "termux-vision contributors"
-__license__ = "Apache-2.0"
+_OLD = "termux_vision"
+_NEW = "amv_vision"
 
-from . import errors
-from . import io
-from . import transforms
-from . import cv
-from . import detect
-from . import models
-from . import bridge
-from . import csrc
-from . import vlm
-from . import cli
-
-from .detect.types import BoundingBox, Detection
-from .detect.haar import detect_faces
-from .models.embedding import Embedding, compute_similarity
-from .vlm.api import load
-from .hardware import HardwareProfile, detect_hardware, resolve_device
-from .downloader import list_models, download_model, resolve_model_path
-from . import cluster
-from .exceptions import (
-    AmevaTermuxError,
-    TermuxVisionError,
-    ClusterConnectionError,
-    ClusterConfigurationError,
-)
-from .cluster import (
-    parse_cluster_rpc_spec,
-    verify_rpc_cluster_nodes,
-    verify_rpc_cluster_health,
+warnings.warn(
+    f"'{_OLD}' was renamed to '{_NEW}'; import '{_NEW}' instead. "
+    "The old name will be removed in a future major release.",
+    DeprecationWarning,
+    stacklevel=2,
 )
 
-__all__ = [
-    "io",
-    "transforms",
-    "cv",
-    "detect",
-    "models",
-    "bridge",
-    "csrc",
-    "vlm",
-    "cluster",
-    "errors",
-    "cli",
-    "BoundingBox",
-    "Detection",
-    "detect_faces",
-    "Embedding",
-    "compute_similarity",
-    "load",
-    "HardwareProfile",
-    "detect_hardware",
-    "resolve_device",
-    "list_models",
-    "download_model",
-    "resolve_model_path",
-    "AmevaTermuxError",
-    "TermuxVisionError",
-    "ClusterConnectionError",
-    "ClusterConfigurationError",
-    "parse_cluster_rpc_spec",
-    "verify_rpc_cluster_nodes",
-    "verify_rpc_cluster_health",
-    "__version__"
-]
 
+class _AliasLoader(importlib.abc.Loader):
+    def create_module(self, spec):
+        return importlib.import_module(_NEW + spec.name[len(_OLD):])
+
+    def exec_module(self, module):
+        return None
+
+
+class _AliasFinder(importlib.abc.MetaPathFinder):
+    _loader = _AliasLoader()
+
+    def find_spec(self, fullname, path=None, target=None):
+        if not fullname.startswith(_OLD + "."):
+            return None
+        if fullname.endswith(".__main__"):
+            # Let runpy load amv_vision/__main__.py through the normal path finder.
+            return None
+        return importlib.util.spec_from_loader(fullname, self._loader)
+
+
+if not any(getattr(f, "_amv_alias_of", None) == _OLD for f in sys.meta_path):
+    _finder = _AliasFinder()
+    _finder._amv_alias_of = _OLD
+    sys.meta_path.insert(0, _finder)
+
+sys.modules[_OLD] = importlib.import_module(_NEW)

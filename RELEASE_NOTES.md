@@ -1,3 +1,16 @@
+# v2.0.0 (2026-11-04) — Python import name follows the amv-vision package name
+
+### Changed
+- The Python package is now `amv_vision` (previously `termux_vision`). Code, CLI entry points, scripts, docs and cross-package references use the amv-* names.
+- `import termux_vision` keeps working through a deprecated alias that returns the same module objects and emits a `DeprecationWarning`. The alias will be removed in a future major release.
+
+### Unchanged
+- On-disk cache and data directories (for example `~/.cache/termux-*`) keep their names, so models already downloaded on devices stay in use.
+- Termux platform commands (`termux-tts-speak`, `termux-wake-lock`, `termux-api`, ...) keep their names.
+- The VLM binary link is now `amv-vlm-cli` (previously `termux-vlm-cli`). Devices that only have the old link still resolve through the `llama-mtmd-cli` / `llama-cli` candidates.
+
+---
+
 # v1.8.0 (2026-10-13) — Unified ameva-runtime HAL & OpenSSF Governance
 
 Consolidated all mobile VLM vision GPU acceleration requests through ameva-runtime HAL, published official GitHub Release assets, and enforced OpenSSF SPDX compliance.

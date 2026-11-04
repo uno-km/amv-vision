@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Uno Kim / AMEVA Foundation. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0 OR Commercial-License
 import pytest
-from termux_vision.vlm.cache import ModelCacheManager, validate_model_id, require_path_within_root
+from amv_vision.vlm.cache import ModelCacheManager, validate_model_id, require_path_within_root
 
 def test_model_id_path_traversal_is_rejected():
     """Verify that malicious model IDs with path traversal are strictly rejected."""

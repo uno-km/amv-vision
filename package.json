@@ -1,6 +1,6 @@
 {
   "name": "amv-vision",
-  "version": "1.8.0",
+  "version": "2.0.0",
   "description": "On-device computer vision & VLM multimodal inference framework utilizing device resources for Android Termux & ARM64",
   "main": "index.js",
   "types": "index.d.ts",

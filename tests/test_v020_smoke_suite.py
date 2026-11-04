@@ -8,13 +8,13 @@ import numpy as np
 import pytest
 from unittest.mock import patch, MagicMock
 
-import termux_vision as tv
-from termux_vision import errors, detect, io, vlm
-from termux_vision.cli.doctor import run_doctor
-from termux_vision.vlm.runtime.subprocess import SubprocessVLMRuntime
-from termux_vision.vlm.manifest import ModelManifest, ArtifactInfo
-from termux_vision.vlm.cache import ModelCacheManager, CATALOG
-from termux_vision.vlm.runtime.resolver import resolve_llama_cli
+import amv_vision as tv
+from amv_vision import errors, detect, io, vlm
+from amv_vision.cli.doctor import run_doctor
+from amv_vision.vlm.runtime.subprocess import SubprocessVLMRuntime
+from amv_vision.vlm.manifest import ModelManifest, ArtifactInfo
+from amv_vision.vlm.cache import ModelCacheManager, CATALOG
+from amv_vision.vlm.runtime.resolver import resolve_llama_cli
 
 def test_doctor_text_output():
     """Validates that doctor report contains all keys required by CLI without KeyError."""
@@ -28,7 +28,7 @@ def test_doctor_text_output():
 def test_camera_calls_load_image_with_valid_signature():
     """Validates camera capture calls load_image without invalid 'mode' keyword."""
     cam = io.camera.CameraCapture(camera_id=0)
-    with patch("subprocess.run") as mock_run, patch("termux_vision.io.camera.load_image") as mock_load:
+    with patch("subprocess.run") as mock_run, patch("amv_vision.io.camera.load_image") as mock_load:
         mock_run.return_value = MagicMock(returncode=0, stderr="")
         with patch("os.path.exists", return_value=True), patch("os.path.getsize", return_value=1024):
             cam.capture_frame(target_size=(256, 256))
@@ -60,8 +60,8 @@ def test_runtime_output_decodes_text():
 
         rt = SubprocessVLMRuntime(manifest, model_dir=tmpdir, executable=sys.executable, backend="cpu")
 
-        from termux_llamacpp.engine import VLMResponse
-        with patch("termux_llamacpp.LlamaRuntime.generate_vlm") as mock_vlm:
+        from amv_llamacpp.engine import VLMResponse
+        with patch("amv_llamacpp.LlamaRuntime.generate_vlm") as mock_vlm:
             mock_vlm.return_value = VLMResponse(
                 text="This is a validated test image description.",
                 backend="cpu",

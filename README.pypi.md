@@ -1,9 +1,9 @@
-# Termux-Vision: On-Device Computer Vision & Multimodal VLM Framework
+# AMV-Vision: On-Device Computer Vision & Multimodal VLM Framework
 
-[![PyPI](https://img.shields.io/pypi/v/termux-vision.svg?style=flat-square&color=0369a1)](https://pypi.org/project/termux-vision/)
-[![Python](https://img.shields.io/pypi/pyversions/termux-vision.svg?style=flat-square)](https://pypi.org/project/termux-vision/)
-[![npm](https://img.shields.io/npm/v/termux-vision.svg?style=flat-square&color=b91c1c)](https://www.npmjs.com/package/termux-vision)
-[![License](https://img.shields.io/badge/License-Apache_2.0-004499.svg?style=flat-square)](https://github.com/uno-km/termux-vision)
+[![PyPI](https://img.shields.io/pypi/v/amv-vision.svg?style=flat-square&color=0369a1)](https://pypi.org/project/amv-vision/)
+[![Python](https://img.shields.io/pypi/pyversions/amv-vision.svg?style=flat-square)](https://pypi.org/project/amv-vision/)
+[![npm](https://img.shields.io/npm/v/amv-vision.svg?style=flat-square&color=b91c1c)](https://www.npmjs.com/package/amv-vision)
+[![License](https://img.shields.io/badge/License-Apache_2.0-004499.svg?style=flat-square)](https://github.com/uno-km/amv-vision)
 
 > **Native On-Device Computer Vision & Multimodal Vision-Language Model (VLM) Runtime for Android Termux via Direct Bionic libc & Vulkan Compute Acceleration.**  
 > *Zero PRoot. Zero Virtualization. 100% Native ARMv8.2-A NEON SIMD & Hardware GPU Offloading.*
@@ -20,7 +20,7 @@
 
 ## 1. Overview & Key Capabilities
 
-`termux-vision` is an enterprise-grade, on-device multimodal vision inference and spatial computing framework engineered specifically for mobile Android devices. Operating directly against Android's native Bionic libc ABI and host Vulkan compute drivers, `termux-vision` eliminates heavyweight desktop dependencies (OpenCV, TorchVision) and enables high-throughput visual question answering, OCR image captioning, and classical feature extraction directly on edge hardware.
+`amv-vision` is an enterprise-grade, on-device multimodal vision inference and spatial computing framework engineered specifically for mobile Android devices. Operating directly against Android's native Bionic libc ABI and host Vulkan compute drivers, `amv-vision` eliminates heavyweight desktop dependencies (OpenCV, TorchVision) and enables high-throughput visual question answering, OCR image captioning, and classical feature extraction directly on edge hardware.
 
 * **100% Vulkan GPU Compute Canny (`0.23 ms`)**: Chains 3-pass SPIR-V compute shaders entirely within VRAM using `vkCmdPipelineBarrier`, achieving 834x acceleration over Python without CPU memory roundtrips.
 * **Ultra-Fast ARM64 NEON C++ Kernel (`3.02 ms`)**: Permanently eliminates trigonometric `atan2f` via tangent ratio bit quantization and 1-byte direction buffers.
@@ -36,23 +36,23 @@
 ### 2.1 Python Package Installation (PyPI)
 ```bash
 pip install --upgrade pip setuptools wheel
-pip install termux-vision
+pip install amv-vision
 ```
 
 ### 2.2 Prebuilt Native Engine Provisioning (Idempotent 0.005s)
 ```bash
 # Automatically download & unpack verified ARM64 prebuilt assets
-termux-vision install
+amv-vision install
 ```
 
 ### 2.3 Direct GitHub Releases Wheel Asset
 ```bash
-pip install https://github.com/uno-km/termux-vision/releases/download/v1.5.0/termux_vision-1.5.0-py3-none-any.whl
+pip install https://github.com/uno-km/amv-vision/releases/download/v1.5.0/amv_vision-1.5.0-py3-none-any.whl
 ```
 
 ### 2.4 One-Line Bootstrap Installer
 ```bash
-curl -sL https://raw.githubusercontent.com/uno-km/termux-vision/main/install.sh | bash
+curl -sL https://raw.githubusercontent.com/uno-km/amv-vision/main/install.sh | bash
 ```
 
 ---
@@ -60,7 +60,7 @@ curl -sL https://raw.githubusercontent.com/uno-km/termux-vision/main/install.sh 
 ## 3. GPU Hardware Acceleration (`ameva-runtime`)
 
 ```bash
-pip install termux-vision ameva-runtime termux-llamacpp
+pip install amv-vision ameva-runtime amv-llamacpp
 ```
 
 ### Silicon Architecture Support Status
@@ -70,7 +70,7 @@ pip install termux-vision ameva-runtime termux-llamacpp
 
 Run hardware diagnostics:
 ```bash
-termux-vision doctor
+amv-vision doctor
 ```
 
 ---
@@ -95,10 +95,10 @@ termux-vision doctor
 ### CLI Example
 ```bash
 # 100% Vulkan GPU Canny Edge Detection (0.23 ms)
-termux-vision canny photo.jpg -o edges.png --gpu --low 40 --high 120
+amv-vision canny photo.jpg -o edges.png --gpu --low 40 --high 120
 
 # GPU-Accelerated Multimodal VLM Inference
-termux-vision vlm photo.jpg -d gpu --tune-mali -p "What objects are visible?"
+amv-vision vlm photo.jpg -d gpu --tune-mali -p "What objects are visible?"
 ```
 
 ---
@@ -106,7 +106,7 @@ termux-vision vlm photo.jpg -d gpu --tune-mali -p "What objects are visible?"
 ## 5. Python SDK Quickstart
 
 ```python
-import termux_vision as tv
+import amv_vision as tv
 
 # 1. 100% Vulkan GPU Canny Edge Detection (0.23ms) or NEON CPU (3.02ms)
 image = tv.io.load_image("document.jpg")

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0 OR Commercial-License
 import numpy as np
 import pytest
-from termux_vision import cv
+from amv_vision import cv
 
 def test_gaussian_blur_and_sobel():
     img = np.zeros((50, 50), dtype=np.uint8)

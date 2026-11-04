@@ -11,10 +11,10 @@ import tempfile
 import pytest
 import numpy as np
 
-from termux_vision.vlm.api import load, VLMContext
-from termux_vision.vlm.manifest import ModelManifest, ArtifactInfo
-from termux_vision.vlm.runtime.subprocess import SubprocessVLMRuntime
-from termux_vision.vlm.model_hub import is_known_remote_model
+from amv_vision.vlm.api import load, VLMContext
+from amv_vision.vlm.manifest import ModelManifest, ArtifactInfo
+from amv_vision.vlm.runtime.subprocess import SubprocessVLMRuntime
+from amv_vision.vlm.model_hub import is_known_remote_model
 
 @pytest.fixture
 def mock_runtime():
@@ -100,7 +100,7 @@ def test_advanced_parameters_passed_to_subprocess(mock_runtime):
         recorded_kwargs["max_tokens"] = max_tokens
         recorded_kwargs["temperature"] = temperature
         recorded_kwargs["target_backend"] = target_backend
-        from termux_vision.vlm.result import VLMResult, InferenceMetrics
+        from amv_vision.vlm.result import VLMResult, InferenceMetrics
         return VLMResult("ok", "stop", 1, InferenceMetrics("cpu", "test", None, 0.0, 10.0, 10.0, None), ())
 
     rt._execute_once = fake_exec
@@ -141,7 +141,7 @@ def test_free_model_hub_remote_detection():
     assert is_known_remote_model("http://example.com/model.gguf") is True
 
 def test_load_model_id_and_model_path_exclusivity():
-    from termux_vision.vlm.api import load
+    from amv_vision.vlm.api import load
     with pytest.raises(ValueError) as excinfo:
         load(model_id="smolvlm-500m-q4", model_path="/some/path.gguf")
     assert "Cannot specify both 'model_id' and 'model_path'" in str(excinfo.value)

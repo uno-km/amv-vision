@@ -3,7 +3,7 @@
 from pathlib import Path
 import numpy as np
 from PIL import Image
-from termux_vision.detect.haar import HaarCascadeDetector
+from amv_vision.detect.haar import HaarCascadeDetector
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 ASSETS_DIR = REPO_ROOT / "assets" / "test_images"

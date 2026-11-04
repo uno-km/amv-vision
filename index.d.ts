@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0 OR Commercial-License
  */
 /**
- * Type declarations for termux-vision Node.js SDK
+ * Type declarations for amv-vision Node.js SDK
  */
 
 export interface VLMDescribeOptions {

@@ -4,7 +4,7 @@ import os
 import tempfile
 import numpy as np
 import pytest
-from termux_vision import io, transforms
+from amv_vision import io, transforms
 
 def test_image_io_and_info():
     # 1. Synthetic image creation

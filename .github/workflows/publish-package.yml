@@ -27,10 +27,10 @@ jobs:
           node -e "
             const fs = require('fs');
             const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-            pkg.name = '@uno-km/termux-vision';
+            pkg.name = '@uno-km/amv-vision';
             pkg.repository = {
               type: 'git',
-              url: 'git+https://github.com/uno-km/termux-vision.git'
+              url: 'git+https://github.com/uno-km/amv-vision.git'
             };
             pkg.publishConfig = {
               registry: 'https://npm.pkg.github.com'
@@ -39,6 +39,6 @@ jobs:
           "
 
       - name: Publish to GitHub Packages
-        run: npm publish || echo "Package @uno-km/termux-vision already published to GitHub Packages. Skipping."
+        run: npm publish || echo "Package @uno-km/amv-vision already published to GitHub Packages. Skipping."
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

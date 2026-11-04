@@ -1,12 +1,12 @@
-# termux-vision 전체 소스코드 분석 및 종합 기술 전수 매뉴얼
+# amv-vision 전체 소스코드 분석 및 종합 기술 전수 매뉴얼
 
-본 문서는 **termux-vision** 프레임워크의 시스템 아키텍처, 설치 및 빌드 메커니즘, 모듈별 소스코드 구현 원리, 실행 흐름 및 SDK 사용법을 체계적으로 기술한 엔지니어링 전수 문서입니다.
+본 문서는 **amv-vision** 프레임워크의 시스템 아키텍처, 설치 및 빌드 메커니즘, 모듈별 소스코드 구현 원리, 실행 흐름 및 SDK 사용법을 체계적으로 기술한 엔지니어링 전수 문서입니다.
 
 ---
 
 ## 1. 개요 및 시스템 아키텍처 (System Architecture)
 
-`termux-vision`은 Android Termux 및 ARM64 환경에 최적화된 온디바이스 컴퓨터 비전(Classical CV) 및 대규모 시각 언어 모델(VLM, Vision-Language Model) 멀티모달 추론 프레임워크입니다.
+`amv-vision`은 Android Termux 및 ARM64 환경에 최적화된 온디바이스 컴퓨터 비전(Classical CV) 및 대규모 시각 언어 모델(VLM, Vision-Language Model) 멀티모달 추론 프레임워크입니다.
 
 ### 1.1 핵심 설계 원칙
 1. **Zero PyTorch Dependency**: 고비용 대규모 프레임워크인 PyTorch 없이, 순수 NumPy, C, C++, ctypes, Node.js 내장 모듈만으로 모든 고전 비전 연산 및 텐서 직렬화를 구현합니다.
@@ -18,14 +18,14 @@
 5. **Universal Model Hub & Custom Model Freedom**: 공식 카탈로그 프리셋(`smolvlm-500m-q4`, `qwen2-vl-2b-q4`)뿐만 아니라, 임의의 Hugging Face GGUF (`hf:owner/repo:file.gguf`) 및 로컬 임의 파일(`--model model.gguf --mmproj mmproj.gguf`)을 완벽 지원합니다.
 
 ```
-[termux-vision Dual-Engine Architecture]
+[amv-vision Dual-Engine Architecture]
 
 +------------------------------------------------------------------------------------+
 |                                    CLI Layer                                       |
-|            Python CLI (`termux-vision`)   |   Node.js CLI (`npx termux-vision`)    |
+|            Python CLI (`amv-vision`)   |   Node.js CLI (`npx amv-vision`)    |
 +------------------------------------------------------------------------------------+
 |                                 Public API Layer                                   |
-|   Python SDK (`termux_vision.vlm.load`)   |   Node.js SDK (`require('termux-vision')`)|
+|   Python SDK (`amv_vision.vlm.load`)   |   Node.js SDK (`require('amv-vision')`)|
 +------------------------------------------------------------------------------------+
 |                                   Core Engines                                     |
 |  +-----------------------------+  +---------------------------------------------+  |
@@ -56,24 +56,24 @@
 # 전체 설치 흐름:
 # 1. 패키지 매니저 감지 (Termux pkg vs Debian/Ubuntu apt-get)
 # 2. 필수 바이너리 빌드 도구 설치 (clang, git, python, numpy, libjpeg-turbo, nodejs 등)
-# 3. ameva-runtime 및 llama-cli(termux-llamacpp) 프로비저닝
+# 3. ameva-runtime 및 llama-cli(amv-llamacpp) 프로비저닝
 # 4. 네이티브 C & Vulkan 가속 라이브러리 컴파일
-#    - clang -O3 -shared -fPIC -o termux_vision/csrc/libfast_cv.so termux_vision/csrc/fast_cv.c -lm
-#    - clang++ -O3 -shared -fPIC -o termux_vision/csrc/libfast_cv_vk.so termux_vision/csrc/vk_cv_engine.cpp
+#    - clang -O3 -shared -fPIC -o amv_vision/csrc/libfast_cv.so amv_vision/csrc/fast_cv.c -lm
+#    - clang++ -O3 -shared -fPIC -o amv_vision/csrc/libfast_cv_vk.so amv_vision/csrc/vk_cv_engine.cpp
 # 5. Python SDK 빌드 격리 우회 설치 (pip install --no-build-isolation -e .)
 # 6. Node.js 글로벌 CLI 심볼릭 링크 연결 (npm install -g .)
 # 7. 대화형 기본 VLM 모델(smolvlm-500m-q4) 다운로드 안내
 ```
 
 ### 2.2 패키지 명세
-- **`pyproject.toml`**: `setuptools>=61.0` 기반, 의존성 `numpy>=1.20.0`, `Pillow>=8.0.0`, `ameva-runtime>=2.0.0`, 선택적 의존성 `termux-train>=0.1.0`. 진입점 CLI: `termux-vision = termux_vision.cli.main:main`.
-- **`package.json`**: `version: 1.1.3`, 바이너리 실행 파일 `termux-vision`, `tv` (`bin/cli.js`), TypeScript 타입 정의 `index.d.ts`.
+- **`pyproject.toml`**: `setuptools>=61.0` 기반, 의존성 `numpy>=1.20.0`, `Pillow>=8.0.0`, `ameva-runtime>=2.0.0`, 선택적 의존성 `amv-train>=0.1.0`. 진입점 CLI: `amv-vision = amv_vision.cli.main:main`.
+- **`package.json`**: `version: 1.1.3`, 바이너리 실행 파일 `amv-vision`, `tv` (`bin/cli.js`), TypeScript 타입 정의 `index.d.ts`.
 
 ---
 
 ## 3. Python 서브모듈별 소스코드 전수 분석
 
-### 3.1 예외 및 에러 가이드 시스템 (`termux_vision/errors.py`)
+### 3.1 예외 및 에러 가이드 시스템 (`amv_vision/errors.py`)
 구조화된 예외 계층을 정의하며, 단순 에러 메시지 출력에 그치지 않고 구체적인 해결 가이드라인(Actionable Recommendation)을 제공합니다.
 
 - `TermuxVisionError`: 프레임워크의 최상위 기본 예외.
@@ -81,13 +81,13 @@
 - `DecompressionBombError`: 악의적이거나 비정상적인 거대 픽셀 할당 공격 차단.
 - `InsufficientMemoryError`: 요청된 VLM 동작 메모리 대비 가용 RAM 부족 시 발생.
 - `ModelNotFoundError` / `NoInstalledModelsError` / `ModelSelectionRequiredError` / `ModelArtifactsMissingError`: 로컬 캐시 모델의 누락, 불완전성, 다중 설치 시 지정 안내.
-- `RuntimeNotFoundError`: `llama-cli` 바이너리 미발견 시 설치 경로 및 `pkg install termux-llamacpp` 안내.
+- `RuntimeNotFoundError`: `llama-cli` 바이너리 미발견 시 설치 경로 및 `pkg install amv-llamacpp` 안내.
 - `VulkanNotAvailableError`: Vulkan GPU 하드웨어/드라이버 부재 시 명시적 CPU 모드 전환(`--device cpu`) 안내.
 - `CameraPermissionError` / `TermuxAPIUnavailableError`: Android Termux API 카메라 권한 누락 감지.
 
 ---
 
-### 3.2 입출력 서브모듈 (`termux_vision/io/`)
+### 3.2 입출력 서브모듈 (`amv_vision/io/`)
 
 #### 1) `limits.py` (보안 및 리소스 한계 검증)
 - `ImageLimits` 데이터클래스를 통해 최대 픽셀 수(기본 16 메가픽셀, 4000x4000), 단일 축 최대 길이(8192px), 최대 파일 크기(32MB), 애니메이션(GIF/APNG) 허용 여부를 강제 검증합니다.
@@ -116,7 +116,7 @@
 
 ---
 
-### 3.3 변환 및 전처리 서브모듈 (`termux_vision/transforms/`)
+### 3.3 변환 및 전처리 서브모듈 (`amv_vision/transforms/`)
 
 #### 1) `functional.py` (고속 함수형 연산)
 - `to_grayscale(image)`: 표준 휘도 가중치 벡터 내적 (`0.2989*R + 0.5870*G + 0.1140*B`).
@@ -140,7 +140,7 @@
 
 ---
 
-### 3.4 고전 컴퓨터 비전 및 네이티브 가속 서브모듈 (`termux_vision/cv/` & `csrc/`)
+### 3.4 고전 컴퓨터 비전 및 네이티브 가속 서브모듈 (`amv_vision/cv/` & `csrc/`)
 
 #### 1) 네이티브 C 엔진 (`csrc/fast_cv.c`)
 - `compute_integral_c(src, dst, w, h)`: $O(W \times H)$ 단일 패스로 2차원 적분 영상(Summed Area Table) 계산.
@@ -167,7 +167,7 @@
 
 ---
 
-### 3.5 객체 검출 서브모듈 (`termux_vision/detect/`)
+### 3.5 객체 검출 서브모듈 (`amv_vision/detect/`)
 
 - `types.py`:
   - `BoundingBox(left, top, right, bottom)`: 불변(frozen) 축 정렬 2D 박스. `width`, `height`, `area`, `to_xywh()`, `from_xywh()` 제공.
@@ -181,7 +181,7 @@
 
 ---
 
-### 3.6 신경망 모델 서브모듈 (`termux_vision/models/`)
+### 3.6 신경망 모델 서브모듈 (`amv_vision/models/`)
 
 - `embedding.py`:
   - `Embedding(values, model_id, dimension, normalized=True)`: L2 정규화 임베딩 벡터.
@@ -199,9 +199,9 @@
 
 ---
 
-### 3.7 온디바이스 VLM 멀티모달 추론 서브모듈 (`termux_vision/vlm/`)
+### 3.7 온디바이스 VLM 멀티모달 추론 서브모듈 (`amv_vision/vlm/`)
 
-VLM 모듈은 `termux-vision`의 핵심 기능으로, 경량 언어 모델과 비전 프로젝터(mmproj)를 결합하여 단일 턴 질의응답 및 이미지 요약을 수행합니다.
+VLM 모듈은 `amv-vision`의 핵심 기능으로, 경량 언어 모델과 비전 프로젝터(mmproj)를 결합하여 단일 턴 질의응답 및 이미지 요약을 수행합니다.
 
 ```
 [VLM Inference Pipeline Flow]
@@ -269,17 +269,17 @@ VLMResult Object (text, metrics, warnings)
 
 ---
 
-### 3.8 훈련 브릿지 서브모듈 (`termux_vision/bridge/termux_train_bridge.py`)
+### 3.8 훈련 브릿지 서브모듈 (`amv_vision/bridge/amv_train_bridge.py`)
 
 - `to_termux_tensor(data, requires_grad=False)`:
   - NumPy ndarray를 `.tolist()` 변환 없이 직접 C-버퍼로 전달하여 **8배 메모리 팽창 및 LMK 킬을 원천 방지**.
-  - `termux-train` 프레임워크와 즉시 연동되는 자동 미분 텐서로 변환.
+  - `amv-train` 프레임워크와 즉시 연동되는 자동 미분 텐서로 변환.
 - `VisionPatchDataset`:
   - ViT 및 경량 분류기 온디바이스 학습을 위한 무복사 배치 제너레이터.
 
 ---
 
-### 3.9 CLI 및 진단 서브모듈 (`termux_vision/cli/`)
+### 3.9 CLI 및 진단 서브모듈 (`amv_vision/cli/`)
 
 #### 1) `doctor.py` (시스템 및 런타임 진단)
 - 기기 OS, Python 버전, CPU 코어 수, 총 RAM 및 가용 RAM 진단.
@@ -302,7 +302,7 @@ VLMResult Object (text, metrics, warnings)
 Node.js 환경에서도 Python SDK와 100% 동일한 기능을 네이티브 JS로 제공합니다.
 
 - **`index.js` / `index.d.ts`**: 전체 API 진입점 및 엄격한 TypeScript 타입 정의.
-- **`bin/cli.js`**: `npx termux-vision` 또는 전역 `tv` 명령어로 실행 가능한 Node.js CLI.
+- **`bin/cli.js`**: `npx amv-vision` 또는 전역 `tv` 명령어로 실행 가능한 Node.js CLI.
 - **`lib/vlm.js`**: `NodeVLMContext`, `resolveLlamaCli()`, `spawn` 기반의 비동기 스트림 제어 및 메트릭 파서.
 - **`lib/cv.js`**: Float32Array/Uint8Array 기반 순수 JS 소벨 및 Canny 에지 검출.
 - **`lib/detect.js`**: 순수 JS BoundingBox IoU 및 NMS 알고리즘.
@@ -318,43 +318,43 @@ Node.js 환경에서도 Python SDK와 100% 동일한 기능을 네이티브 JS�
 #### 1) 환경 진단
 ```bash
 # 기본 진단
-termux-vision doctor
+amv-vision doctor
 
 # Vulkan 드라이버 프로브 및 전체 모델 SHA-256 검사
-termux-vision doctor --probe-vulkan --full --json
+amv-vision doctor --probe-vulkan --full --json
 ```
 
 #### 2) VLM 모델 설치 및 관리
 ```bash
 # 공식 권장 경량 모델(SmolVLM 500M) 설치 (~550MB)
-termux-vision model install smolvlm-500m-q4
+amv-vision model install smolvlm-500m-q4
 
 # 설치된 모델 목록 확인
-termux-vision model list
+amv-vision model list
 
 # 임의의 Hugging Face 모델 직접 다운로드
-termux-vision model download hf:owner/custom-repo:custom-model.gguf
+amv-vision model download hf:owner/custom-repo:custom-model.gguf
 ```
 
 #### 3) VLM 이미지 질의응답 및 요약
 ```bash
 # 기본 한국어 요약 설명
-termux-vision vlm sample.jpg
+amv-vision vlm sample.jpg
 
 # 특정 질문 질의 (고속 프리셋, 4 스레드, CPU 모드)
-termux-vision vlm sample.jpg -p "사진 속 텍스트와 주요 객체를 알려줘" --quality fast -t 4 --device cpu
+amv-vision vlm sample.jpg -p "사진 속 텍스트와 주요 객체를 알려줘" --quality fast -t 4 --device cpu
 
 # JSON 결과 출력 (메트릭 포함)
-termux-vision vlm sample.jpg -p "Describe this scene" --json
+amv-vision vlm sample.jpg -p "Describe this scene" --json
 ```
 
 #### 4) 고전 비전 (Canny 에지 및 얼굴 검출)
 ```bash
 # Canny 에지 검출
-termux-vision canny input.jpg -o edges.png --low 50 --high 150
+amv-vision canny input.jpg -o edges.png --low 50 --high 150
 
 # 얼굴 후보군 검출 및 대표 얼굴 자동 크롭
-termux-vision detect-face photo.jpg -o face.jpg --json
+amv-vision detect-face photo.jpg -o face.jpg --json
 ```
 
 ---
@@ -362,7 +362,7 @@ termux-vision detect-face photo.jpg -o face.jpg --json
 ### 5.2 Python SDK 사용 예시
 
 ```python
-import termux_vision as tv
+import amv_vision as tv
 
 # 1. 이미지 로드 및 정보 확인
 img = tv.io.load_image("sample.jpg")
@@ -396,7 +396,7 @@ with tv.vlm.load(model_id="smolvlm-500m-q4", device="auto", threads=4) as engine
 ### 5.3 Node.js / TypeScript SDK 사용 예시
 
 ```javascript
-const tv = require('termux-vision');
+const tv = require('amv-vision');
 
 async function run() {
   // 1. 시스템 닥터 진단
@@ -427,4 +427,4 @@ run().catch(console.error);
 
 ## 6. 결론 및 엔지니어링 요약
 
-`termux-vision`은 모바일 ARM64 기기의 제한된 RAM과 연산 자원 하에서 **Zero PyTorch, Zero-Copy Buffer Pass, Process-Group Isolation, 듀얼 엔진(Python/Node.js)**을 통해 높은 안정성과 빠른 반응 속도를 달성한 온디바이스 컴퓨터 비전/VLM 표준 프레임워크입니다.
+`amv-vision`은 모바일 ARM64 기기의 제한된 RAM과 연산 자원 하에서 **Zero PyTorch, Zero-Copy Buffer Pass, Process-Group Isolation, 듀얼 엔진(Python/Node.js)**을 통해 높은 안정성과 빠른 반응 속도를 달성한 온디바이스 컴퓨터 비전/VLM 표준 프레임워크입니다.

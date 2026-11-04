@@ -6,8 +6,8 @@ import numpy as np
 import pytest
 from unittest.mock import patch, MagicMock
 
-import termux_vision as tv
-from termux_vision import errors, detect, models, vlm, io
+import amv_vision as tv
+from amv_vision import errors, detect, models, vlm, io
 
 def test_bounding_box_exclusive_geometry():
     bbox = detect.BoundingBox(left=10, top=20, right=50, bottom=80)

@@ -85,7 +85,7 @@ pkg install -y python nodejs clang make cmake git termux-api wget vulkan-loader 
 * **Option C: Direct GitHub Releases Wheel Asset**:
   ```bash
   # Download and install the prebuilt v1.5.0 release wheel
-  pip install https://github.com/uno-km/amv-vision/releases/download/v1.5.0/termux_vision-1.5.0-py3-none-any.whl
+  pip install https://github.com/uno-km/amv-vision/releases/download/v1.5.0/amv_vision-1.5.0-py3-none-any.whl
   ```
 
 ### 2.3 Node.js / TypeScript CLI Installation
@@ -112,7 +112,7 @@ To unlock mobile GPU acceleration via Vulkan compute shaders and achieve signifi
 ### 🌟 One-Line Installation
 ```bash
 # Python Environment
-pip install amv-vision ameva-runtime termux-llamacpp
+pip install amv-vision ameva-runtime amv-llamacpp
 
 # Node.js Environment
 npm install -g amv-vision @ameva/runtime
@@ -179,7 +179,7 @@ amv-vision install
 
 ### 5.1 Python SDK
 ```python
-import termux_vision as tv
+import amv_vision as tv
 
 # 1. Hardware-Accelerated Canny Edge Detection (0.23ms Vulkan GPU / 3.02ms NEON CPU)
 image = tv.io.load_image("document.jpg")
@@ -224,7 +224,7 @@ engine.close();
 
 ## 6. Production Diagnostics (`amv-vision doctor`)
 
-Termux-Vision features an integrated hardware diagnostics probe to inspect the host environment before launching inference:
+AMV-Vision features an integrated hardware diagnostics probe to inspect the host environment before launching inference:
 
 ```bash
 amv-vision doctor

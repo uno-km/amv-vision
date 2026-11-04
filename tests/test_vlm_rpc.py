@@ -1,6 +1,6 @@
 # Copyright (c) 2026 Uno Kim / AMEVA Foundation. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0 OR Commercial-License
-"""Unit tests for distributed RPC and multi-node tensor splitting in termux-vision VLM."""
+"""Unit tests for distributed RPC and multi-node tensor splitting in amv-vision VLM."""
 
 import os
 import sys
@@ -8,10 +8,10 @@ from pathlib import Path
 from unittest.mock import patch, MagicMock
 import pytest
 
-from termux_vision.vlm.engine import ZeroFlickerEngine
-from termux_vision.vlm.runtime.subprocess import SubprocessVLMRuntime
-from termux_vision.vlm.manifest import ModelManifest, ArtifactInfo
-from termux_vision.cli.main import main
+from amv_vision.vlm.engine import ZeroFlickerEngine
+from amv_vision.vlm.runtime.subprocess import SubprocessVLMRuntime
+from amv_vision.vlm.manifest import ModelManifest, ArtifactInfo
+from amv_vision.cli.main import main
 
 
 def test_cli_vlm_rpc_and_tensor_split_args(tmp_path):
@@ -19,8 +19,8 @@ def test_cli_vlm_rpc_and_tensor_split_args(tmp_path):
     dummy_img = tmp_path / "test.jpg"
     dummy_img.write_bytes(b"\xff\xd8\xff\xe0" + b"\x00" * 32)
 
-    with patch("termux_vision.vlm.api.load") as mock_load, \
-         patch("termux_vision.cli.main.ModelCacheManager"):
+    with patch("amv_vision.vlm.api.load") as mock_load, \
+         patch("amv_vision.cli.main.ModelCacheManager"):
         mock_ctx = MagicMock()
         mock_res = MagicMock()
         mock_res.text = "A test scene description"
@@ -31,7 +31,7 @@ def test_cli_vlm_rpc_and_tensor_split_args(tmp_path):
 
         with pytest.raises(SystemExit) as exc_info:
             with patch("sys.argv", [
-                "termux-vision",
+                "amv-vision",
                 "vlm",
                 str(dummy_img),
                 "-p", "Describe this image",
@@ -82,8 +82,8 @@ def test_subprocess_vlm_runtime_passes_rpc(tmp_path):
     assert runtime.rpc == "192.168.0.220:50052"
     assert runtime.tensor_split == "60,40"
 
-    with patch("termux_vision.vlm.runtime.subprocess.verify_rpc_cluster_nodes"), \
-         patch("termux_llamacpp.LlamaRuntime") as mock_llama_cls:
+    with patch("amv_vision.vlm.runtime.subprocess.verify_rpc_cluster_nodes"), \
+         patch("amv_llamacpp.LlamaRuntime") as mock_llama_cls:
         mock_llama = MagicMock()
         mock_resp = MagicMock()
         mock_resp.text = "Inference completed"
@@ -126,7 +126,7 @@ def test_zero_flicker_engine_rpc_args(tmp_path):
         mock_proc.poll.return_value = 0
         return mock_proc
 
-    with patch("termux_vision.vlm.engine.verify_rpc_cluster_nodes"), \
+    with patch("amv_vision.vlm.engine.verify_rpc_cluster_nodes"), \
          patch("subprocess.Popen", side_effect=fake_popen):
         res = engine.generate(
             image_path=str(dummy_img),

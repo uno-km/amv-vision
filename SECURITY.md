@@ -9,7 +9,7 @@
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability or boundary breach within `termux-vision`, please report it privately:
+If you discover a security vulnerability or boundary breach within `amv-vision`, please report it privately:
 
 1. **Email**: `dev@amevafoundation.org` or `zhfldk014745@naver.com`
 2. **Security Advisories**: You may also open a private draft advisory via GitHub Security Advisories.

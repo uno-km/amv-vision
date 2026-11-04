@@ -6,10 +6,10 @@ import struct
 import numpy as np
 import pytest
 
-import termux_vision as tv
-from termux_vision import io, cv, detect, models, errors
-from termux_vision.csrc.backend import _ensure_2d_uint8, c_compute_integral, c_sobel
-from termux_vision.io.safetensors import load_safetensors, MAX_SAFETENSORS_HEADER_BYTES
+import amv_vision as tv
+from amv_vision import io, cv, detect, models, errors
+from amv_vision.csrc.backend import _ensure_2d_uint8, c_compute_integral, c_sobel
+from amv_vision.io.safetensors import load_safetensors, MAX_SAFETENSORS_HEADER_BYTES
 
 def test_safetensors_malicious_huge_header_rejected():
     """Validates that SafeTensors with malicious oversized header is rejected without OOM."""

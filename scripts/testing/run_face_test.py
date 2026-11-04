@@ -4,10 +4,10 @@ import time
 import json
 import numpy as np
 from PIL import Image, ImageDraw
-import termux_vision as tv
-from termux_vision.detect import detect_faces
-from termux_vision.cv.integral import compute_integral_image, box_sum
-from termux_vision.transforms.functional import to_grayscale
+import amv_vision as tv
+from amv_vision.detect import detect_faces
+from amv_vision.cv.integral import compute_integral_image, box_sum
+from amv_vision.transforms.functional import to_grayscale
 
 def run_face_test(image_path, output_annotated_path):
     raw_img = Image.open(image_path).convert('RGB')
@@ -51,7 +51,7 @@ def run_face_test(image_path, output_annotated_path):
         })
 
     # Overlay metadata banner on top-left
-    banner = f"termux-vision v1.5.0 Face Detection | Latency: {latency_ms:.2f}ms | Count: {len(detections)}"
+    banner = f"amv-vision v1.5.0 Face Detection | Latency: {latency_ms:.2f}ms | Count: {len(detections)}"
     draw.rectangle([0, 0, min(w, 520), 26], fill=(0, 0, 0))
     draw.text((8, 6), banner, fill=(255, 255, 255))
 

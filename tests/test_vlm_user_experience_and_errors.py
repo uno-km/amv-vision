@@ -12,12 +12,12 @@ import tempfile
 import pytest
 import numpy as np
 
-from termux_vision import errors, vlm
-from termux_vision.vlm.cache import ModelCacheManager, CATALOG, ModelState
-from termux_vision.vlm.manifest import ModelManifest, ArtifactInfo
-from termux_vision.vlm.runtime.subprocess import SubprocessVLMRuntime
-from termux_vision.vlm.api import load, VLMContext
-from termux_vision.vlm.result import VLMResult, InferenceMetrics
+from amv_vision import errors, vlm
+from amv_vision.vlm.cache import ModelCacheManager, CATALOG, ModelState
+from amv_vision.vlm.manifest import ModelManifest, ArtifactInfo
+from amv_vision.vlm.runtime.subprocess import SubprocessVLMRuntime
+from amv_vision.vlm.api import load, VLMContext
+from amv_vision.vlm.result import VLMResult, InferenceMetrics
 
 def test_req1_model_selection_direct_custom_gguf():
     """Validates custom GGUF and mmproj direct file path model selection."""

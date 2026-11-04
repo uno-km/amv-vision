@@ -1,6 +1,6 @@
 ---
 name: Feature Request
-about: Suggest an idea or architectural enhancement for termux-vision
+about: Suggest an idea or architectural enhancement for amv-vision
 title: "[FEATURE] "
 labels: ["enhancement", "proposal"]
 assignees: ""

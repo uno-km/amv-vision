@@ -1,7 +1,7 @@
 # Copyright (c) 2026 Uno Kim / AMEVA Foundation. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0 OR Commercial-License
 """
-AMEVA Unified Distributed RPC Cluster Orchestration Cold Tests for termux-vision.
+AMEVA Unified Distributed RPC Cluster Orchestration Cold Tests for amv-vision.
 Strict Protocol: Zero-Silent-Fallback & Fail-Fast Verification.
 Component: [VISION-CLUSTER]
 """
@@ -10,20 +10,20 @@ import socket
 import pytest
 from unittest.mock import patch, MagicMock
 
-import termux_vision as tv
-from termux_vision.exceptions import (
+import amv_vision as tv
+from amv_vision.exceptions import (
     ClusterConnectionError,
     ClusterConfigurationError,
 )
-from termux_vision.cluster import (
+from amv_vision.cluster import (
     parse_cluster_rpc_spec,
     verify_rpc_cluster_nodes,
     verify_rpc_cluster_health,
 )
-from termux_vision.vlm.engine import ZeroFlickerEngine
-from termux_vision.vlm.manifest import ModelManifest, ArtifactInfo
-from termux_vision.vlm.runtime.subprocess import SubprocessVLMRuntime
-from termux_vision.cli.main import main, EXIT_CLUSTER_ERROR
+from amv_vision.vlm.engine import ZeroFlickerEngine
+from amv_vision.vlm.manifest import ModelManifest, ArtifactInfo
+from amv_vision.vlm.runtime.subprocess import SubprocessVLMRuntime
+from amv_vision.cli.main import main, EXIT_CLUSTER_ERROR
 
 
 def test_parse_cluster_rpc_spec_valid():
@@ -115,7 +115,7 @@ def test_zero_flicker_engine_cluster_args(tmp_path):
     assert engine.cluster_tensor_split == "40,60"
     assert engine.rpc == "192.0.2.11:50052,192.0.2.12:50052"
 
-    with patch("termux_vision.vlm.engine.verify_rpc_cluster_nodes") as mock_verify, \
+    with patch("amv_vision.vlm.engine.verify_rpc_cluster_nodes") as mock_verify, \
          patch("subprocess.Popen") as mock_popen:
         mock_proc = MagicMock()
         mock_proc.communicate.return_value = ("Test response", "")
@@ -156,7 +156,7 @@ def test_subprocess_vlm_runtime_cluster_preflight_fail(tmp_path):
         custom_vision_model=str(dummy_vision),
     )
 
-    with patch("termux_vision.vlm.runtime.subprocess.verify_rpc_cluster_nodes", side_effect=ClusterConnectionError("Node down")):
+    with patch("amv_vision.vlm.runtime.subprocess.verify_rpc_cluster_nodes", side_effect=ClusterConnectionError("Node down")):
         with pytest.raises(ClusterConnectionError):
             runtime.execute(str(dummy_img), prompt="test")
 
@@ -166,8 +166,8 @@ def test_cli_cluster_rpc_servers_flag(tmp_path):
     dummy_img = tmp_path / "test.jpg"
     dummy_img.write_bytes(b"\xff\xd8\xff\xe0" + b"\x00" * 32)
 
-    with patch("termux_vision.vlm.api.load") as mock_load, \
-         patch("termux_vision.cli.main.ModelCacheManager"):
+    with patch("amv_vision.vlm.api.load") as mock_load, \
+         patch("amv_vision.cli.main.ModelCacheManager"):
         mock_ctx = MagicMock()
         mock_res = MagicMock()
         mock_res.text = "Multimodal cluster description"
@@ -178,7 +178,7 @@ def test_cli_cluster_rpc_servers_flag(tmp_path):
 
         with pytest.raises(SystemExit) as exc_info:
             with patch("sys.argv", [
-                "termux-vision",
+                "amv-vision",
                 "vlm",
                 str(dummy_img),
                 "-p", "Describe this image",

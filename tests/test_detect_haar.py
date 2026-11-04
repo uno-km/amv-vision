@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0 OR Commercial-License
 import numpy as np
 import pytest
-from termux_vision import detect
+from amv_vision import detect
 
 def test_nms_and_iou():
     box1 = (10, 10, 50, 50)

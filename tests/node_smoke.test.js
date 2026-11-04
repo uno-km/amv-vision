@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0 OR Commercial-License
  */
 /**
- * Node.js Smoke and Feature Test Suite for termux-vision.
+ * Node.js Smoke and Feature Test Suite for amv-vision.
  * Zero-Hype & Truthful Diagnostics under Apache License 2.0.
  */
 
@@ -18,7 +18,7 @@ const { spawnSync } = require('child_process');
 const tv = require('../index');
 
 console.log('================================================================');
-console.log('RUNNING termux-vision NODE.JS ENGINE VERIFICATION SUITE');
+console.log('RUNNING amv-vision NODE.JS ENGINE VERIFICATION SUITE');
 console.log('================================================================');
 
 // Test 1: Module structure and exports

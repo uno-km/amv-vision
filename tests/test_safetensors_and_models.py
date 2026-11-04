@@ -4,7 +4,7 @@ import os
 import tempfile
 import numpy as np
 import pytest
-from termux_vision import io, models
+from amv_vision import io, models
 
 def test_safetensors_io():
     weights = {
