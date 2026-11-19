@@ -311,7 +311,7 @@ amv-vision doctor
 Licensed under the **Apache License, Version 2.0**.  
 Copyright (c) 2026 Eunho Kim ([@uno-km](https://github.com/uno-km)) & AMEVA Open-Source Foundation (AOSF).
 
-* [Official Documentation Portal](https://uno-km.vercel.app/lib/vision/)
-* [AMEVA Open-Source Foundation](https://uno-km.vercel.app/foundation/index.html)
+* [Official Documentation Portal](https://ameva.pro/lib/vision/)
+* [AMEVA Open-Source Foundation](https://ameva.pro/foundation/index.html)
 * [GitHub Repository](https://github.com/uno-km/amv-vision)
 * [Issue Tracker](https://github.com/uno-km/amv-vision/issues)

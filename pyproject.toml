@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "amv-vision"
-version = "2.0.0"
+version = "2.0.1"
 description = "Computer vision, image processing, and VLM multimodal inference for Termux utilizing device resources for Android Termux"
 readme = "README.md"
 authors = [
@@ -58,8 +58,8 @@ amv-vision = "amv_vision.adapter:create_adapter"
 
 
 [project.urls]
-Homepage = "https://uno-km.vercel.app/lib/vision/"
-Documentation = "https://uno-km.vercel.app/lib/vision/"
+Homepage = "https://ameva.pro/lib/vision/"
+Documentation = "https://ameva.pro/lib/vision/"
 Repository = "https://github.com/uno-km/amv-vision"
 Issues = "https://github.com/uno-km/amv-vision/issues"
 
