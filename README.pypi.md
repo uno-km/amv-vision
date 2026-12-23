@@ -57,10 +57,10 @@ curl -sL https://raw.githubusercontent.com/uno-km/amv-vision/main/install.sh | b
 
 ---
 
-## 3. GPU Hardware Acceleration (`ameva-runtime`)
+## 3. GPU Hardware Acceleration (`amv-runtime`)
 
 ```bash
-pip install amv-vision ameva-runtime amv-llamacpp
+pip install amv-vision amv-runtime amv-llamacpp
 ```
 
 ### Silicon Architecture Support Status

@@ -107,15 +107,15 @@ curl -sL https://raw.githubusercontent.com/uno-km/amv-vision/main/install.sh | b
 
 ## 3. Enabling Hardware GPU Acceleration (with ameva-runtime)
 
-To unlock mobile GPU acceleration via Vulkan compute shaders and achieve significant speedups over pure CPU execution, install **`amv-vision`** alongside **`ameva-runtime`**:
+To unlock mobile GPU acceleration via Vulkan compute shaders and achieve significant speedups over pure CPU execution, install **`amv-vision`** alongside **`amv-runtime`**:
 
 ### 🌟 One-Line Installation
 ```bash
 # Python Environment
-pip install amv-vision ameva-runtime amv-llamacpp
+pip install amv-vision amv-runtime amv-llamacpp
 
 # Node.js Environment
-npm install -g amv-vision @ameva/runtime
+npm install -g amv-vision amv-runtime
 ```
 
 ### 🔮 Mobile GPU Silicon Architecture Status
