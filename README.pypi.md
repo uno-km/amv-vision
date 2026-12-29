@@ -56,6 +56,10 @@ with tv.vlm.load("smolvlm-500m-q4", allow_download=True) as engine:
 
 `load()` takes `model_id` or `model_path` (with `mmproj_path`), `device` (`auto`, `cpu`, `gpu`, `vulkan`), `threads`, `allow_download`, `context_limit`, `ngl`. `describe()` returns a `VLMResult`: `text`, `finish_reason`, `word_count`, `metrics`, `warnings`, and `to_dict()`.
 
+## Server
+
+`amv-vision serve` answers questions about pictures for other programs and for a small page in the browser: `http://127.0.0.1:8775/`. It serves this device only. `--network --api-key auto` opens it to other devices with a key. The terminal and a folder record who connects and what they do, and `--connector my_file.py` or `--webhook URL` add your own functions. Requests and all options: `docs/SERVER.md` in the repository, or `amv-vision serve --help`.
+
 ## GPU
 
 `--device auto` uses the CPU when `amv-runtime` is not installed, and on Mali GPUs. `-d gpu` (or `vulkan`) needs `amv-runtime` and a Vulkan build of llama.cpp, and stops with an error otherwise.

@@ -7,6 +7,7 @@ import time
 import subprocess
 import tempfile
 import signal
+from pathlib import Path
 from typing import Dict, Any, Optional, Sequence, Union, List
 from dataclasses import replace
 
@@ -66,10 +67,12 @@ class SubprocessVLMRuntime:
         cluster_split_mode: Optional[str] = None,
         cluster_tensor_split: Optional[str] = None,
         cluster_vram_budget: Optional[Dict[str, int]] = None,
+        own_engine: bool = False,
     ):
         self.manifest = manifest
         self.model_dir = model_dir
         self.executable = executable
+        self.own_engine = own_engine
         self.threads = threads
         self.backend = backend.lower().strip()
         self.timeout_sec = timeout_sec
@@ -131,6 +134,18 @@ class SubprocessVLMRuntime:
                 f"VLM models require both a text .gguf and a vision projector mmproj-*.gguf."
             )
 
+    def _llama_runtime(self, LlamaRuntime):
+        """The amv-llamacpp runtime, with the engine that the user named (--runtime, TERMUX_VISION_LLAMA_CLI) if there is one."""
+        if not self.own_engine:
+            return LlamaRuntime()
+        from amv_llamacpp.config import RuntimeConfig
+        folder, name = os.path.split(self.executable)
+        runtime = LlamaRuntime(RuntimeConfig(bin_dir=Path(folder)))
+        if name != "llama-cli" or os.path.realpath(str(runtime.get_binary_path("llama-cli"))) != os.path.realpath(self.executable):
+            raise SubprocessRuntimeError(
+                f"The engine {self.executable} cannot be used: it must be a file named llama-cli, and amv-llamacpp must be 2.1.0 or newer.")
+        return runtime
+
     def _execute_once(
         self,
         image_path: str,
@@ -171,7 +186,7 @@ class SubprocessVLMRuntime:
 
         # Only a cluster run has these; the amv-llamacpp releases so far do not accept them for pictures.
         cluster_args = {k: v for k, v in (("rpc", effective_rpc_str), ("tensor_split", effective_tensor_split)) if v}
-        runtime = LlamaRuntime()
+        runtime = self._llama_runtime(LlamaRuntime)
         if cluster_args:
             accepted = inspect.signature(runtime.generate_vlm).parameters
             missing = [k for k in cluster_args if k not in accepted and "kwargs" not in accepted]

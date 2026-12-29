@@ -67,29 +67,7 @@ def resolve_llama_cli(
     environment = os.environ if env is None else env
     searched_paths: list[str] = []
 
-    # 0. amv_llamacpp Python SDK integration (Primary SSOT)
-    try:
-        import amv_llamacpp as tl
-        runtime = getattr(tl, "LlamaRuntime", None)
-        if runtime is None and hasattr(tl, "engine"):
-            runtime = getattr(tl.engine, "LlamaRuntime", None)
-        if runtime:
-            rt_inst = runtime()
-            cli_bin = rt_inst.get_binary_path("llama-cli") if hasattr(rt_inst, "get_binary_path") else None
-            if cli_bin and _is_executable_file(str(cli_bin)):
-                resolved = os.path.abspath(str(cli_bin))
-                return RuntimeInfo(
-                    executable=resolved,
-                    version=_get_runtime_version(resolved),
-                    source="amv-llamacpp-sdk",
-                )
-    except Exception as e:
-        import logging
-        logging.getLogger("amv_vision.vlm.resolver").debug(
-            "[amv-vision] amv_llamacpp SDK dynamic lookup skipped: %s", e
-        )
-
-    # 1. Explicit path
+    # 1. Explicit path: before everything else, and an error if it is not there
     if explicit_path:
         expanded = os.path.abspath(os.path.expanduser(explicit_path))
         searched_paths.append(expanded)
@@ -120,7 +98,29 @@ def resolve_llama_cli(
             source="environment",
         )
 
-    # 3. PATH lookup (Multimodal VLM runtime prioritized)
+    # 3. The engine of the amv-llamacpp package
+    try:
+        import amv_llamacpp as tl
+        runtime = getattr(tl, "LlamaRuntime", None)
+        if runtime is None and hasattr(tl, "engine"):
+            runtime = getattr(tl.engine, "LlamaRuntime", None)
+        if runtime:
+            rt_inst = runtime()
+            cli_bin = rt_inst.get_binary_path("llama-cli") if hasattr(rt_inst, "get_binary_path") else None
+            if cli_bin and _is_executable_file(str(cli_bin)):
+                resolved = os.path.abspath(str(cli_bin))
+                return RuntimeInfo(
+                    executable=resolved,
+                    version=_get_runtime_version(resolved),
+                    source="amv-llamacpp-sdk",
+                )
+    except Exception as e:
+        import logging
+        logging.getLogger("amv_vision.vlm.resolver").debug(
+            "[amv-vision] amv_llamacpp SDK dynamic lookup skipped: %s", e
+        )
+
+    # 4. PATH lookup (Multimodal VLM runtime prioritized)
     for name in ("amv-vlm-cli", "llama-mtmd-cli", "llama-cli"):
         discovered = shutil.which(name)
         if discovered:
@@ -131,7 +131,7 @@ def resolve_llama_cli(
                 source="path",
             )
 
-    # 4. Known Termux / Linux paths (SSOT Standard)
+    # 5. Known Termux / Linux paths (SSOT Standard)
     prefix = environment.get("PREFIX", "/data/data/com.termux/files/usr")
     candidates = (
         os.path.join(prefix, "bin", "amv-vlm-cli"),

@@ -4,7 +4,7 @@ authors:
   - name: "uno-km (AMEVA Foundation)"
     email: "amv.foundation.kr@gmail.com"
 title: "amv-vision: Native On-Device Computer Vision & Multimodal VLM Inference Framework for Android Termux"
-version: 2.0.4
+version: 2.1.0
 date-released: 2026-08-27
 url: "https://github.com/uno-km/amv-vision"
 repository-code: "https://github.com/uno-km/amv-vision"

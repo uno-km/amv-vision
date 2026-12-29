@@ -271,6 +271,7 @@ def load(
             manifest=manifest,
             model_dir=model_dir,
             executable=runtime_info.executable,
+            own_engine=runtime_info.source in ("explicit", "environment"),
             threads=actual_threads,
             backend=actual_backend,
             fallback=actual_fallback,

@@ -1,6 +1,14 @@
-# v2.0.4 (unreleased) — Answers keep all their characters
+# v2.1.0 (2026-12-30) — a server with access control, records and connectors
+
+### Added
+- `amv-vision serve`: a server for other programs and a small page in the browser. `POST /v1/describe` and the picture request of OpenAI (`/v1/chat/completions`).
+- It listens on this device only; `--network on|off` opens it to other devices or closes it. `--api-key` (`auto` makes one), `--allow`, `--block` and `--rate-limit` say who may use it.
+- The terminal shows who connects and what they do, with a summary at the end. The same records are kept in a folder (`--log-dir`, `--log-days`, `--log-max-mb`); `--access-log off|short|full` and `--log-content` set how much.
+- Connectors: `--connector FILE` adds own addresses, checks and actions in Python; `--webhook URL` sends every record to another program.
+- `--save-settings` keeps these options for the next start. All of it is described in `docs/SERVER.md`.
 
 ### Fixed
+- `vlm --runtime PATH`, `load(runtime_path=...)` and `TERMUX_VISION_LLAMA_CLI` had no effect: the engine of `amv-llamacpp` ran without a word. The named engine now runs (a file named `llama-cli`, with amv-llamacpp 2.1.0 or newer), and a wrong path is an error.
 - `pip install "amv-vision[gpu]"` did not install `amv-device-sdk`, so every explicit GPU request stopped with an error. The extra now includes it, and the message names the right command.
 - Node, and the direct engine in Python: `-`, `/`, `|` and `\` were removed from every answer ("well-known" became "wellknown", "1/2" became "12") and lines were joined. The answer is now cut out of the engine output by its layout, and all characters and line breaks are kept.
 - Node: the answer no longer starts with "User: ... Assistant:", and `metrics.backend` names where the model was (`vulkan`, `opencl`, `cpu`, or `unknown`) instead of repeating `auto`. `tokensPerSecond` is filled in.

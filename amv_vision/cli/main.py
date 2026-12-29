@@ -221,6 +221,19 @@ def _main_impl():
     p_vlm.add_argument("--cluster-tensor-split", type=str, default=None, help="AMEVA cluster tensor split ratios (e.g. '50,50')")
     p_vlm.add_argument("--json", action="store_true", help="Output full result and metrics in JSON format")
 
+    # Command: serve
+    p_serve = subparsers.add_parser("serve", help="Start a server: a picture and a question in, an answer out (POST /v1/describe) and a small page")
+    p_serve.add_argument("--host", default="127.0.0.1", help="Address to listen on (default: 127.0.0.1, this device only; see --network)")
+    p_serve.add_argument("--port", type=int, default=8775, help="Port (default: 8775)")
+    p_serve.add_argument("-m", "--model", default=None, help="Catalog model preset identifier (e.g. 'smolvlm-500m-q4')")
+    p_serve.add_argument("--model-path", default=None, help="Explicit file path to custom .gguf language model")
+    p_serve.add_argument("--mmproj", default=None, help="Path to vision projector model (mmproj-*.gguf)")
+    p_serve.add_argument("-d", "--device", default="auto", choices=["auto", "gpu", "vulkan", "opencl", "cpu"], help="Device backend")
+    p_serve.add_argument("-t", "--threads", default="auto", help="Inference threads or 'auto'")
+    p_serve.add_argument("--allow-download", action="store_true", help="Download the model if it is missing")
+    from .._serverkit import add_server_options
+    add_server_options(p_serve)
+
     # Command: benchmark
     p_bench = subparsers.add_parser("benchmark", help="Run on-device vision benchmark")
     p_bench.add_argument("image_path", nargs="?", default=None, help="Optional image path for VLM bench")
@@ -389,7 +402,7 @@ def _main_impl():
                 print(f"[+] Saved primary face crop to {args.output}")
         sys.exit(EXIT_SUCCESS)
 
-    elif args.command == "vlm":
+    elif args.command in ("vlm", "serve"):
         from ..vlm.api import load
         cache = ModelCacheManager()
 
@@ -406,6 +419,19 @@ def _main_impl():
             else:
                 target_model = resolve_model_id(cache, args.model, interactive=not args.allow_download)
                 load_kwargs["model_id"] = target_model
+
+            if args.command == "serve":
+                from .._serverkit import ServerOptionError, ServerOptions
+                from ..server import serve
+                name = target_model if not args.model_path else os.path.basename(expanded)
+                try:
+                    options = ServerOptions.from_args("amv-vision", args)
+                    with load(**load_kwargs, device=args.device, threads=args.threads, mmproj_path=args.mmproj, allow_download=args.allow_download) as engine:
+                        serve(engine, os.path.basename(name), args.host, args.port, options)
+                except (ServerOptionError, OverflowError, OSError) as exc:
+                    print(f"[ERROR] The server did not start: {exc}", file=sys.stderr)
+                    sys.exit(2)
+                sys.exit(EXIT_SUCCESS)
 
             with load(
                 **load_kwargs,

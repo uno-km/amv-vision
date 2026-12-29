@@ -89,6 +89,10 @@ The Node.js package starts `llama-cli` itself, so an engine must be installed (`
 
 The npm command `amv-vision` runs the Python package.
 
+## Server
+
+`amv-vision serve` answers questions about pictures for other programs and for a small page in the browser: `http://127.0.0.1:8775/`. It serves this device only. `--network --api-key auto` opens it to other devices with a key. The terminal and a folder record who connects and what they do, and `--connector my_file.py` or `--webhook URL` add your own functions. Requests and all options: `docs/SERVER.md` in the repository, or `amv-vision serve --help`.
+
 ## GPU
 
 `--device auto` uses the CPU when `amv-runtime` is not installed, and on Mali GPUs. In Node.js `auto` is the CPU; `device: 'vulkan'` selects the GPU. `-d gpu` (or `vulkan`) needs `amv-runtime` and a Vulkan build of llama.cpp, and stops with an error otherwise.
