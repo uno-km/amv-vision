@@ -20,6 +20,8 @@ from ..errors import (
     ModelDownloadError
 )
 
+logger = logging.getLogger(__name__)
+
 MODEL_ID_PATTERN = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
 
 def validate_model_id(model_id: str) -> str:
