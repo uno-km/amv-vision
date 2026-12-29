@@ -16,9 +16,9 @@
 
 ---
 
-## What's New in v1.8.0 — Unified ameva-runtime HAL & OpenSSF Governance
+## What's New in v1.8.0 — Unified amv-runtime HAL & OpenSSF Governance
 
-- Routed all VLM vision GPU acceleration requests through unified ameva-runtime HAL.
+- Routed all VLM vision GPU acceleration requests through unified amv-runtime HAL.
 - Synchronized GitHub Release tags with npm and PyPI registry versions.
 - Standardized Apache-2.0 SPDX license headers and POSIX LF line endings.
 
@@ -28,7 +28,7 @@
 
 1. [Overview & Key Capabilities](#1-overview--key-capabilities)
 2. [Installation Guide & Prebuilt Installer](#2-installation-guide--prebuilt-installer)
-3. [Enabling Hardware GPU Acceleration (with ameva-runtime)](#3-enabling-hardware-gpu-acceleration-with-ameva-runtime)
+3. [Enabling Hardware GPU Acceleration (with amv-runtime)](#3-enabling-hardware-gpu-acceleration-with-amv-runtime)
 4. [Standardized CLI & Parameter Matrix](#4-standardized-cli--parameter-matrix)
 5. [Dual Engine Code Examples (Python & Node.js)](#5-dual-engine-code-examples-python--nodejs)
 6. [Production Diagnostics (`amv-vision doctor`)](#6-production-diagnostics-amv-vision-doctor)
@@ -105,7 +105,7 @@ curl -sL https://raw.githubusercontent.com/uno-km/amv-vision/main/install.sh | b
 
 ---
 
-## 3. Enabling Hardware GPU Acceleration (with ameva-runtime)
+## 3. Enabling Hardware GPU Acceleration (with amv-runtime)
 
 To unlock mobile GPU acceleration via Vulkan compute shaders and achieve significant speedups over pure CPU execution, install **`amv-vision`** alongside **`amv-runtime`**:
 

@@ -1,3 +1,11 @@
+# v2.0.3 (2026-12-29) — Exact version strings and current package names
+
+### Fixed
+- `__version__` and every other version string now state the version of the package (`2.0.0` in 2.0.1 and 2.0.2 before). A test compares them.
+- Installation hints name the packages that exist today: `amv-runtime`, `amv-cluster`, `amv-component-sdk`, `amv-device-sdk`.
+
+---
+
 # v2.0.0 (2026-11-04) — Python import name follows the amv-vision package name
 
 ### Changed

@@ -88,7 +88,7 @@ def run_doctor(probe_vulkan: bool = False, full_check: bool = False) -> Dict[str
     except (OSError, ValueError, IndexError) as _mem_err:
         report["warnings"].append(f"RAM inspection failed: {_mem_err}")
 
-    # Truthful Vulkan status via ameva-runtime integration
+    # Truthful Vulkan status via amv-runtime integration
     if probe_vulkan:
         try:
             from ameva_runtime.vulkan.adapters import find_system_vulkan_driver_dir
@@ -102,12 +102,12 @@ def run_doctor(probe_vulkan: bool = False, full_check: bool = False) -> Dict[str
             report["vulkan"]["status"] = "driver_detected_experimental" if is_avail else "disabled"
             dev_name = avr.get_device_name() if hasattr(avr, "get_device_name") and callable(avr.get_device_name) else "Vulkan GPU"
             report["vulkan"]["device_name"] = dev_name
-            report["vulkan"]["note"] = "Hardware driver dynamically discovered via ameva-runtime."
+            report["vulkan"]["note"] = "Hardware driver dynamically discovered via amv-runtime."
         except ImportError:
             report["vulkan"]["ameva_runtime_detected"] = False
             report["vulkan"]["status"] = "disabled"
             report["vulkan"]["safe_for_vlm"] = False
-            report["vulkan"]["note"] = "Install ameva-runtime for optimized GPU compute shaders."
+            report["vulkan"]["note"] = "Install amv-runtime for optimized GPU compute shaders."
 
     # Model count and Actual Full SHA-256 check
     installed = cache_mgr.list_installed()

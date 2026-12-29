@@ -256,7 +256,7 @@ def load(
         elif requested_device == "auto":
             from ..hardware import _note_cpu_instead, _resolve_ameva_runtime
             if _resolve_ameva_runtime() is None:
-                _note_cpu_instead("ameva-runtime (AMUDA) is not installed")
+                _note_cpu_instead("amv-runtime (AMUDA) is not installed")
                 actual_backend = "cpu"
             else:
                 actual_backend = "auto"

@@ -43,7 +43,7 @@ class VisionControl(ComponentControl):
     def _get_version(self) -> str:
         try:
             from amv_vision import __version__; return __version__
-        except Exception: return "1.1.1"
+        except Exception: return "unknown"
 
     def component_info(self) -> dict:
         info = ComponentInfo(

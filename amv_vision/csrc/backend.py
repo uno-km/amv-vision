@@ -335,7 +335,7 @@ def has_vulkan_backend() -> bool:
         return False
 
 def get_vulkan_device_name() -> str:
-    """Returns physical Vulkan GPU device name via native backend or ameva-runtime."""
+    """Returns physical Vulkan GPU device name via native backend or amv-runtime."""
     lib = _load_vulkan_backend()
     if lib is not None and hasattr(lib, "get_vulkan_device_name"):
         try:
@@ -400,7 +400,7 @@ def c_canny(
         from ..hardware import _note_cpu_instead, _resolve_ameva_runtime
         runtime_present = _resolve_ameva_runtime() is not None
         if not runtime_present:
-            _note_cpu_instead("ameva-runtime (AMUDA) is not installed")
+            _note_cpu_instead("amv-runtime (AMUDA) is not installed")
         vk_lib = _load_vulkan_backend() if runtime_present else None
         if vk_lib is not None:
             dst = np.zeros((h, w), dtype=np.uint8)

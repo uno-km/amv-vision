@@ -121,7 +121,7 @@ class ZeroFlickerEngine:
                 import logging
                 logging.getLogger(__name__).debug("vision: amv-llamacpp SDK fallback unavailable: %s", _llamacpp_err)
 
-        # 2. Prepare execution environment (prioritizing amv-llamacpp and ameva-runtime)
+        # 2. Prepare execution environment (prioritizing amv-llamacpp and amv-runtime)
         if llamacpp_runtime and hasattr(llamacpp_runtime, "prepare_env"):
             proc_env = llamacpp_runtime.prepare_env(device="vulkan" if self.use_vulkan else "cpu")
         else:
@@ -140,10 +140,10 @@ class ZeroFlickerEngine:
                 proc_env = VisionAdapter.get_execution_environment(base_env=proc_env)
             except ImportError as _vulkan_err:
                 raise RuntimeError(
-                    "[FAIL-FAST] [ERROR: AMEVA-VISION-E001] GPU acceleration requires 'ameva-runtime'.\n"
-                    "Cause: Hardware abstraction provider 'ameva-runtime' is not installed.\n"
-                    "Action Required: Install ameva-runtime or run without GPU: use_vulkan=False\n"
-                    "Documentation: https://uno-km.vercel.app/lib/vision/"
+                    "[FAIL-FAST] [ERROR: AMEVA-VISION-E001] GPU acceleration requires 'amv-runtime'.\n"
+                    "Cause: Hardware abstraction provider 'amv-runtime' is not installed.\n"
+                    "Action Required: Install amv-runtime or run without GPU: use_vulkan=False\n"
+                    "Documentation: https://ameva.pro/lib/vision/"
                 ) from _vulkan_err
             except Exception as _vulkan_err:
                 raise RuntimeError(
