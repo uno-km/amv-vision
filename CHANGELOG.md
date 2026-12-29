@@ -18,6 +18,7 @@
 - Node: a warning when the picture could not be scaled down. The type declarations list all options.
 - The default question in Node.js and `load_vlm` asked for a description of a person in Korean; it is now the neutral English one of `load()`.
 - The component protocol: status could not be written at all, and a worker was reported as started when none was.
+- Python: when the engine call failed with a `TypeError`, the question was silently asked a second time without the chosen options. The error is now shown.
 
 ---
 

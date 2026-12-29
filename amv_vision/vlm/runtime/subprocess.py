@@ -260,23 +260,14 @@ class SubprocessVLMRuntime:
             raise FileNotFoundError(f"Input image not found: {image_path}")
 
         try:
-            try:
-                return self._execute_once(
-                    image_path,
-                    prompt,
-                    max_tokens=max_tokens,
-                    temperature=temperature,
-                    target_backend=self.backend,
-                    **kwargs
-                )
-            except TypeError:
-                return self._execute_once(
-                    image_path,
-                    prompt,
-                    max_tokens,
-                    temperature,
-                    self.backend
-                )
+            return self._execute_once(
+                image_path,
+                prompt,
+                max_tokens=max_tokens,
+                temperature=temperature,
+                target_backend=self.backend,
+                **kwargs
+            )
         except Exception as exc:
             if self.backend in ("vulkan", "gpu"):
                 raise VulkanNotAvailableError(
