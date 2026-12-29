@@ -15,7 +15,7 @@
    - 1차: Vulkan GPU 및 컴파일된 네이티브 C 엔진 (`libfast_cv.so`, `libfast_cv_vk.so`)을 통한 고속 가속.
    - 2차: 네이티브 런타임 부재 또는 오류 발생 시 순수 NumPy/JS 알고리즘으로 무중단 자동 폴백(Fallback).
 4. **Strict Memory Admission & LowMemoryKiller(LMK) Defense**: `/proc/meminfo`를 기반으로 가용 RAM을 실시간 검사하며, 사용자 정책(`warn`, `strict`, `unrestricted`)에 따른 메모리 승인 제어 및 POSIX 프로세스 그룹(`start_new_session=True`) 격리를 수행합니다.
-5. **Universal Model Hub & Custom Model Freedom**: 공식 카탈로그 프리셋(`smolvlm-500m-q4`, `qwen2-vl-2b-q4`)뿐만 아니라, 임의의 Hugging Face GGUF (`hf:owner/repo:file.gguf`) 및 로컬 임의 파일(`--model model.gguf --mmproj mmproj.gguf`)을 완벽 지원합니다.
+5. **Universal Model Hub & Custom Model Freedom**: 공식 카탈로그 프리셋(`smolvlm-500m-q4`, `qwen2-vl-2b-q4`)뿐만 아니라, 임의의 Hugging Face GGUF (`hf:owner/repo:file.gguf`) 및 로컬 임의 파일(`--model model.gguf --mmproj mmproj.gguf`)을 지원합니다.
 
 ```
 [amv-vision Dual-Engine Architecture]
@@ -49,7 +49,7 @@
 
 ## 2. 설치 및 빌드 시스템 (`install.sh`, `pyproject.toml`, `package.json`)
 
-### 2.1 원터치 무결점 설치 스크립트 (`install.sh`)
+### 2.1 원터치 설치 스크립트 (`install.sh`)
 `install.sh`는 안드로이드 Termux 환경과 일반 리눅스 환경을 자동으로 판별하여 전체 툴체인을 구성합니다.
 
 ```bash
@@ -132,7 +132,7 @@
   - `HIGH`: 최대 축 1280px.
   - `OPTIMAL`: 최대 축 768px (VLM 추론 권장 밸런스).
   - `FAST`: 최대 축 384px (고속 처리).
-- `resolve_target_dimensions(orig_w, orig_h, mode, max_dim)`: 가로/세로 비율을 완벽히 유지하며 다운스케일링 크기를 계산.
+- `resolve_target_dimensions(orig_w, orig_h, mode, max_dim)`: 가로/세로 비율을 유지하며 다운스케일링 크기를 계산.
 - `prepare_image_for_inference(image, quality, max_dim)`: VLM 추론 직전 임시 최적 해상도 이미지 생성 및 파일 경로 반환.
 
 #### 3) `compose.py` (파이프라인 결합)
@@ -258,7 +258,7 @@ VLMResult Object (text, metrics, warnings)
 
 #### 4) `runtime/subprocess.py` (`SubprocessVLMRuntime`)
 - `llama-cli`를 단일 턴(`--single-turn`, `--simple-io`) 모드로 안전하게 실행.
-- POSIX 환경에서 `start_new_session=True`를 설정하여 메인 프로세스와 자식 프로세스 그룹을 완벽 분리.
+- POSIX 환경에서 `start_new_session=True`를 설정하여 메인 프로세스와 자식 프로세스 그룹을 분리.
 - 타임아웃 발생 시 프로세스 그룹 전체에 `SIGTERM` $\rightarrow$ grace period $\rightarrow$ `SIGKILL` 단계적 강제 종료.
 - `stdout`/`stderr` 로그를 분석하여 로드 시간(`load_ms`), 비전 인코딩 시간(`vision_ms`), 디코딩 시간(`decode_ms`), 초당 토큰 수(`tokens_per_second`, $t/s$), GPU 하드웨어 정보 실시간 추출.
 - Vulkan 모드 실패 시 `--fallback` 정책에 따라 CPU 모드로 자동 재시도.
@@ -299,7 +299,7 @@ VLMResult Object (text, metrics, warnings)
 
 ## 4. Node.js / TypeScript 듀얼 엔진 분석
 
-Node.js 환경에서도 Python SDK와 100% 동일한 기능을 네이티브 JS로 제공합니다.
+Node.js 환경에서도 Python SDK와 같은 기능을 네이티브 JS로 제공합니다.
 
 - **`index.js` / `index.d.ts`**: 전체 API 진입점 및 엄격한 TypeScript 타입 정의.
 - **`bin/cli.js`**: `npx amv-vision` 또는 전역 `tv` 명령어로 실행 가능한 Node.js CLI.
