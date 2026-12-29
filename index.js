@@ -22,15 +22,14 @@ const version = packageJson.version;
 const cacheManager = new cache.ModelCacheManager();
 cacheManager.ModelCacheManager = cache.ModelCacheManager;
 
-module.exports = {
-  version,
-  __version__: version,
-  errors,
-  cache: cacheManager,
-  ModelCacheManager: cache.ModelCacheManager,
-  vlm,
-  load: vlm.load,
-  doctor: doctor.runDoctor,
-  cv,
-  detect
-};
+// One assignment per name: Node finds the names for ESM `import { ... }` by reading these lines.
+exports.version = version;
+exports.__version__ = version;
+exports.errors = errors;
+exports.cache = cacheManager;
+exports.ModelCacheManager = cache.ModelCacheManager;
+exports.vlm = vlm;
+exports.load = vlm.load;
+exports.doctor = doctor.runDoctor;
+exports.cv = cv;
+exports.detect = detect;

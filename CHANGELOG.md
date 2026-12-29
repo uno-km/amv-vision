@@ -3,6 +3,10 @@
 ### Fixed
 - `__version__` and every other version string now state the version of the package (`2.0.0` in 2.0.1 and 2.0.2 before). A test compares them.
 - Installation hints name the packages that exist today: `amv-runtime`, `amv-cluster`, `amv-component-sdk`, `amv-device-sdk`.
+- `vlm.load(..., allow_download=True)` no longer fails with a `TypeError` when the model is not installed yet.
+- Node: the default model downloads again (it pointed at files that answer HTTP 401) and is now the same as in Python; a download no longer keeps the process alive after a redirect.
+- Node: `llama-cli` is no longer started with `--device auto`, and `import { load } from 'amv-vision'` works.
+- README: commands and examples rewritten to what the code does; benchmark claims removed.
 
 ---
 

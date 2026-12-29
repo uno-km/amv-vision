@@ -144,6 +144,8 @@ class ModelCacheManager:
                 for name in expected
             ):
                 return self.legacy_cache
+        return model_dir
+
     def get_state(self, model_id: str) -> ModelState:
         try:
             mdir = self.get_model_dir(model_id)
