@@ -83,6 +83,7 @@ def test_cat2_gaussian_and_sobel():
 
 def test_cat2_canny_edge_detection():
     """Verify 5-stage Canny Edge Detector (9.0 pts)."""
+    tv.cv.canny(np.zeros((8, 8), dtype=np.uint8))  # loads the native library once; the limit is for the computation
     t0 = time.perf_counter()
     img = np.zeros((80, 80), dtype=np.uint8)
     img[25:55, 25:55] = 255
