@@ -8,8 +8,15 @@
 
 export interface VLMDescribeOptions {
   prompt?: string;
+  systemPrompt?: string;
   maxTokens?: number;
   temperature?: number;
+  topP?: number;
+  topK?: number;
+  repeatPenalty?: number;
+  seed?: number;
+  quality?: 'optimal' | 'high' | 'fast' | 'original';
+  maxDim?: number;
 }
 
 export interface InferenceMetrics {
@@ -29,17 +36,23 @@ export interface VLMResult {
 
 export interface VLMContext {
   describe(imagePath: string, options?: VLMDescribeOptions): Promise<VLMResult>;
-  ask(imagePath: string, question: string): Promise<string>;
+  ask(imagePath: string, question: string, options?: VLMDescribeOptions): Promise<string>;
   close(): void;
 }
 
 export interface LoadOptions {
   modelId?: string;
+  modelPath?: string;
+  /** 'auto' is the CPU. */
   device?: 'auto' | 'cpu' | 'vulkan' | 'gpu' | 'vulkan-force';
   threads?: number | 'auto';
   runtimePath?: string;
   mmprojPath?: string;
   allowDownload?: boolean;
+  cacheRoot?: string;
+  contextLimit?: number;
+  /** GPU layers, with device 'vulkan'. */
+  ngl?: number;
 }
 
 export interface DiagnosticReport {

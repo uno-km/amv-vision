@@ -119,6 +119,7 @@ def test_zero_flicker_engine_cluster_args(tmp_path):
          patch("subprocess.Popen") as mock_popen:
         mock_proc = MagicMock()
         mock_proc.communicate.return_value = ("Test response", "")
+        mock_proc.returncode = 0
         mock_proc.poll.return_value = 0
         mock_popen.return_value = mock_proc
 

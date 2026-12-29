@@ -161,6 +161,7 @@ def test_zero_flicker_engine_rpc_args(tmp_path):
         captured_cmd.extend(cmd)
         mock_proc = MagicMock()
         mock_proc.communicate.return_value = ("Generated output", "")
+        mock_proc.returncode = 0
         mock_proc.poll.return_value = 0
         return mock_proc
 

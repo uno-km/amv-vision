@@ -2,7 +2,7 @@ name: AMV-Vision
 lib_slug: vision
 package_name_pypi: amv-vision
 package_name_npm: amv-vision
-version: "v2.0.3"
+version: "v2.0.4"
 release_name: Unified amv-runtime HAL & OpenSSF Governance
 license: Apache-2.0
 platform: Android ARM64 / Linux / Termux

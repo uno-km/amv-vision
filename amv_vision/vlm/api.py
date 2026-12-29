@@ -261,9 +261,11 @@ def load(
             else:
                 actual_backend = "auto"
             actual_fallback = False
-        else:
+        elif requested_device in ("cpu", "cpu_neon", "neon"):
             actual_backend = "cpu"
             actual_fallback = False
+        else:
+            raise ValueError(f"device '{device}' cannot answer questions about pictures. Use auto, cpu, gpu or vulkan.")
 
         runtime = SubprocessVLMRuntime(
             manifest=manifest,

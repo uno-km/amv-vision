@@ -91,7 +91,7 @@ The npm command `amv-vision` runs the Python package.
 
 ## GPU
 
-`--device auto` uses the CPU when `amv-runtime` is not installed. `-d gpu` (or `vulkan`) needs `amv-runtime` and a Vulkan build of llama.cpp, and stops with an error otherwise.
+`--device auto` uses the CPU when `amv-runtime` is not installed, and on Mali GPUs. In Node.js `auto` is the CPU; `device: 'vulkan'` selects the GPU. `-d gpu` (or `vulkan`) needs `amv-runtime` and a Vulkan build of llama.cpp, and stops with an error otherwise.
 
 ```bash
 pip install "amv-vision[gpu]"

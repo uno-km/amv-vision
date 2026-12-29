@@ -7,6 +7,7 @@ import tempfile
 from typing import Dict, Any, Optional, Union, List
 import numpy as np
 
+from amv_vision.vlm.output import clean_answer
 from amv_vision.cluster import (
     parse_cluster_rpc_spec,
     verify_rpc_cluster_nodes,
@@ -134,7 +135,10 @@ class ZeroFlickerEngine:
             if rpc_lib_dir not in cur_ld:
                 proc_env["LD_LIBRARY_PATH"] = f"{rpc_lib_dir}:{cur_ld}" if cur_ld else rpc_lib_dir
 
-        if self.use_vulkan:
+        if not self.use_vulkan:
+            # "-ngl 0" alone leaves the picture and long prompts on the GPU; on Mali GPUs the answer was nonsense.
+            proc_env["GGML_VK_VISIBLE_DEVICES"] = ""
+        else:
             try:
                 from ameva_runtime.adapters import VisionAdapter
                 proc_env = VisionAdapter.get_execution_environment(base_env=proc_env)
@@ -213,23 +217,12 @@ class ZeroFlickerEngine:
             latency = time.perf_counter() - t0
 
             # Extract generated response text
-            lines = out.splitlines()
-            content_lines = []
-            start_capture = False
-            for line in lines:
-                if line.strip().startswith(">"):
-                    start_capture = True
-                    continue
-                if start_capture:
-                    if "[" in line and "t/s" in line:
-                        continue
-                    if "Exiting" in line:
-                        continue
-                    cleaned = line.replace("|", "").replace("-", "").replace("/", "").replace("\\", "").strip()
-                    if cleaned:
-                        content_lines.append(cleaned)
-
-            text_output = " ".join(content_lines) if content_lines else out.strip()
+            if process.returncode != 0:
+                raise RuntimeError(
+                    f"[FAIL-FAST] {os.path.basename(bin_path)} exited with code {process.returncode}: "
+                    f"{(err or out).strip()[-600:]}"
+                )
+            text_output = clean_answer(out, prompt)
 
             return {
                 "text": text_output,

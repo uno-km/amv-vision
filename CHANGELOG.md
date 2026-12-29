@@ -1,3 +1,17 @@
+# v2.0.4 (unreleased) — Answers keep all their characters
+
+### Fixed
+- Node, and the direct engine in Python: `-`, `/`, `|` and `\` were removed from every answer ("well-known" became "wellknown", "1/2" became "12") and lines were joined. The answer is now cut out of the engine output by its layout, and all characters and line breaks are kept.
+- Node: the answer no longer starts with "User: ... Assistant:", and `metrics.backend` names where the model was (`vulkan`, `opencl`, `cpu`, or `unknown`) instead of repeating `auto`. `tokensPerSecond` is filled in.
+- The direct engine in Python raises when the engine ends with an error; before, the error text could be returned as the answer.
+- Node: every run used the GPU in part, also with `device: 'cpu'`, and on phones with a Mali GPU the answer was nonsense. `cpu` now hides the GPU from the engine and `auto` is the CPU. `vulkan` runs without flash attention, with which this engine returns wrong text; it can still fail on some Mali GPUs. The direct engine in Python had the same fault.
+- Node: unknown options and devices are errors (`load('model')` and `{ backend: ... }` were ignored). Python: `device="opencl"` is an error; it ran on the CPU without saying so.
+- Node: a warning when the picture could not be scaled down. The type declarations list all options.
+- The default question in Node.js and `load_vlm` asked for a description of a person in Korean; it is now the neutral English one of `load()`.
+- The component protocol: status could not be written at all, and a worker was reported as started when none was.
+
+---
+
 # v2.0.3 (2026-12-29) — Exact version strings and current package names
 
 ### Fixed

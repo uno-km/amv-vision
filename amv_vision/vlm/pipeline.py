@@ -16,7 +16,7 @@ class VLM:
     def describe(
         self,
         image: Union[str, np.ndarray],
-        prompt: str = "이 사진 속 인물의 표정, 옷차림, 자세, 그리고 배경 환경을 한국어로 자세히 설명해줘.",
+        prompt: str = "Describe the contents, objects, and visual scene of this image in detail.",
         max_tokens: int = 200,
         resolution: int = 384
     ) -> Dict[str, Any]:

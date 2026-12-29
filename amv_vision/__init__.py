@@ -5,7 +5,7 @@ amv-vision: Lightweight On-Device Computer Vision & VLM Framework for Android Te
 Open-Source under Apache License 2.0.
 """
 
-__version__ = "2.0.3"
+__version__ = "2.0.4"
 __author__ = "amv-vision contributors"
 __license__ = "Apache-2.0"
 
