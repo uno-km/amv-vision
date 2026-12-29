@@ -1,6 +1,7 @@
 # v2.0.4 (unreleased) — Answers keep all their characters
 
 ### Fixed
+- `pip install "amv-vision[gpu]"` did not install `amv-device-sdk`, so every explicit GPU request stopped with an error. The extra now includes it, and the message names the right command.
 - Node, and the direct engine in Python: `-`, `/`, `|` and `\` were removed from every answer ("well-known" became "wellknown", "1/2" became "12") and lines were joined. The answer is now cut out of the engine output by its layout, and all characters and line breaks are kept.
 - Node: the answer no longer starts with "User: ... Assistant:", and `metrics.backend` names where the model was (`vulkan`, `opencl`, `cpu`, or `unknown`) instead of repeating `auto`. `tokensPerSecond` is filled in.
 - The direct engine in Python raises when the engine ends with an error; before, the error text could be returned as the answer.
