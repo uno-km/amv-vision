@@ -1,5 +1,6 @@
 # Copyright (c) 2026 Uno Kim / AMEVA Foundation. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0 OR Commercial-License
+import logging
 import os
 import sys
 import time
@@ -13,6 +14,8 @@ from typing import Dict, Any, Optional, Tuple, List
 
 from .protocol import TVRPRequest, TVRPResponse, MAX_CONTROL_MESSAGE_BYTES, ProtocolError
 from ..errors import SubprocessRuntimeError, TermuxVisionError
+
+logger = logging.getLogger(__name__)
 
 @dataclass(frozen=True)
 class RuntimePolicy:
