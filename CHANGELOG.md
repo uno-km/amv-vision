@@ -1,6 +1,8 @@
 # v2.0.3 (2026-12-29) — Exact version strings and current package names
 
 ### Fixed
+- Picture questions work in Python and on the command line. Every one ended with "generate_vlm() got an unexpected keyword argument 'rpc'", because arguments for cluster runs were always passed. A cluster run that the installed amv-llamacpp does not support stops with a clear message.
+- `detect-face` no longer presents guesses as faces: a picture in which the neural detector finds no face gives none, `--backend neural` without onnxruntime is an error, and results of the simple pattern search are called candidates.
 - `__version__` and every other version string now state the version of the package (`2.0.0` in 2.0.1 and 2.0.2 before). A test compares them.
 - Installation hints name the packages that exist today: `amv-runtime`, `amv-cluster`, `amv-component-sdk`, `amv-device-sdk`.
 - `vlm.load(..., allow_download=True)` no longer fails with a `TypeError` when the model is not installed yet.

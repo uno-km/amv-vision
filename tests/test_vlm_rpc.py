@@ -102,6 +102,44 @@ def test_subprocess_vlm_runtime_passes_rpc(tmp_path):
         assert call_kwargs["tensor_split"] == "60,40"
 
 
+def _runtime(tmp_path, **options):
+    for name in ("text.gguf", "vision.gguf"):
+        (tmp_path / name).write_bytes(b"GGUF" + b"\x00" * 32)
+    manifest = ModelManifest(
+        schema_version=1, model_id="test-vlm", adapter="smolvlm", tier="S", estimated_memory_mb=500,
+        context_limit=2048, preferred_resolution=384,
+        artifacts=[
+            ArtifactInfo(role="language_model", filename="text.gguf", size_bytes=100, sha256="", download_url=""),
+            ArtifactInfo(role="vision_projector", filename="vision.gguf", size_bytes=100, sha256="", download_url=""),
+        ],
+    )
+    return SubprocessVLMRuntime(
+        manifest=manifest, model_dir=str(tmp_path), executable="llama-cli",
+        custom_text_model=str(tmp_path / "text.gguf"), custom_vision_model=str(tmp_path / "vision.gguf"), **options,
+    )
+
+
+def _fake_generate_vlm(self, model, mmproj, image, prompt="", max_tokens=150, temperature=0.2, threads=None,
+                       ctx_size=2048, device="auto", n_gpu_layers=None, repeat_penalty=1.2, top_p=None, top_k=None):
+    """The signature of amv-llamacpp 2.0.3; a plain mock would accept any argument."""
+    response = MagicMock()
+    response.text, response.backend = "a lighthouse", "cpu"
+    return response
+
+
+def test_single_device_call_uses_only_arguments_that_llamacpp_has(tmp_path):
+    with patch("amv_llamacpp.LlamaRuntime.generate_vlm", _fake_generate_vlm):
+        result = _runtime(tmp_path)._execute_once(image_path=str(tmp_path / "img.jpg"), prompt="What is this?")
+    assert result.text == "a lighthouse"
+
+
+def test_unsupported_cluster_run_stops_with_the_reason(tmp_path):
+    with patch("amv_vision.vlm.runtime.subprocess.verify_rpc_cluster_nodes"), \
+         patch("amv_llamacpp.LlamaRuntime.generate_vlm", _fake_generate_vlm), \
+         pytest.raises(Exception, match="cannot run picture questions on several devices"):
+        _runtime(tmp_path, rpc="192.168.0.220:50052")._execute_once(image_path=str(tmp_path / "i.jpg"), prompt="x")
+
+
 def test_zero_flicker_engine_rpc_args(tmp_path):
     """Verify ZeroFlickerEngine builds CLI args containing --rpc and --tensor-split."""
     dummy_img = tmp_path / "img.jpg"

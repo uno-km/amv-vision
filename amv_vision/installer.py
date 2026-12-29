@@ -474,7 +474,7 @@ def run_installation_smoke_test(verbose: bool = True) -> bool:
 
     if verbose:
         print("================================================================================")
-        print("  [SUCCESS] All Core Vision & VLM Assets Verified 100% Production-Ready")
+        print("  [SUCCESS] The components are installed and load. No picture question was run.")
         print("================================================================================")
 
     return True

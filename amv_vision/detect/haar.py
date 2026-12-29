@@ -143,7 +143,8 @@ def detect_faces(
     """
     Detects faces in the given image.
     Prioritizes the production UltraFace SSD Deep Learning engine via ONNX Runtime.
-    Falls back to legacy Haar cascade only if ONNX runtime is unavailable.
+    With backend="auto", falls back to a simple pattern search if ONNX runtime is unavailable; its
+    results have class_name "face_candidate" and no score.
     """
     if backend in ("auto", "neural", "onnx"):
         try:
@@ -154,12 +155,14 @@ def detect_faces(
                 score_threshold=score_threshold,
                 max_results=max_results
             )
-            if detections or backend == "neural":
-                return detections
+            return detections  # also when there is no face: the pattern search below would invent some
         except Exception as exc:
+            if backend != "auto":
+                raise
             import logging
-            logging.getLogger("amv_vision.detect").debug(
-                "[amv-vision] NeuralFaceDetector failed or ONNX unavailable: %s. Using Haar fallback.", exc
+            logging.getLogger("amv_vision.detect").warning(
+                "The neural face detector is not available (%s). The results are candidates of a simple pattern "
+                "search (class_name 'face_candidate') and often not faces. For real detection: pip install onnxruntime", exc
             )
 
     # Legacy Haar Cascade Fallback

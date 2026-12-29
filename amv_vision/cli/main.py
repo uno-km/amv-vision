@@ -372,9 +372,13 @@ def _main_impl():
             res_dict = [
                 {"bbox": d.bbox.to_xywh(), "score": d.score} for d in detections
             ]
-            print(json.dumps({"count": len(detections), "detections": res_dict}, indent=2))
+            confirmed = not any(d.class_name == "face_candidate" for d in detections)
+            print(json.dumps({"count": len(detections), "confirmed": confirmed, "detections": res_dict}, indent=2))
         else:
-            print(f"[+] Detected {len(detections)} face regions.")
+            if any(d.class_name == "face_candidate" for d in detections):
+                print(f"[!] {len(detections)} face candidates of a simple pattern search; they may not be faces.")
+            else:
+                print(f"[+] Detected {len(detections)} face regions.")
             if detections:
                 # Sort by score if available, otherwise by bounding box area
                 best_det = max(detections, key=lambda d: (d.score if d.score is not None else 0.0, d.bbox.area))

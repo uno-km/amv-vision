@@ -1,5 +1,6 @@
 # Copyright (c) 2026 Uno Kim / AMEVA Foundation. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0 OR Commercial-License
+import inspect
 import os
 import sys
 import time
@@ -168,7 +169,17 @@ class SubprocessVLMRuntime:
                 "  amv-vision install\n"
             ) from imp_err
 
+        # Only a cluster run has these; the amv-llamacpp releases so far do not accept them for pictures.
+        cluster_args = {k: v for k, v in (("rpc", effective_rpc_str), ("tensor_split", effective_tensor_split)) if v}
         runtime = LlamaRuntime()
+        if cluster_args:
+            accepted = inspect.signature(runtime.generate_vlm).parameters
+            missing = [k for k in cluster_args if k not in accepted and "kwargs" not in accepted]
+            if missing:
+                raise SubprocessRuntimeError(
+                    "The installed amv-llamacpp cannot run picture questions on several devices "
+                    f"(no support for: {', '.join(missing)}). Nothing was run. Leave out the cluster options to use this device."
+                )
         try:
             response = runtime.generate_vlm(
                 model=self.text_model_path,
@@ -184,8 +195,7 @@ class SubprocessVLMRuntime:
                 repeat_penalty=kwargs.get("repeat_penalty", 1.2),
                 top_p=kwargs.get("top_p"),
                 top_k=kwargs.get("top_k"),
-                rpc=effective_rpc_str,
-                tensor_split=effective_tensor_split,
+                **cluster_args,
             )
         except Exception as exec_err:
             err_str = str(exec_err)
