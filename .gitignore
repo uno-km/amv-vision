@@ -60,3 +60,7 @@ releases/*.tgz
 build_assets/
 
 
+
+# the Node.js sources live in /lib: never ignore them
+!/lib/
+!/lib/*.js
